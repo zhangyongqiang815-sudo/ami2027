@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="paper">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#e9e1cf">
+<title>AMI 海外联招 2027 · 第一类组 学习站</title>
+<style>
+  :root{
+    --bg:#e9e1cf; --card:#f6f0e1; --card2:#efe7d4; --input:#fbf7ec;
+    --ink:#33302a; --ink2:#4b463b; --muted:#7d7361;
+    --line:#d8ceb6; --line2:#c6b99d;
+    --brand:#3a6a86; --brand2:#5b8ba6; --brandSoft:#dfe6e9; --brandInk:#2b5468;
+    --ok:#2f7a55; --okSoft:#e1ecde; --okLine:#bcd8c0;
+    --bad:#a4462f; --badSoft:#f4dfd6; --badLine:#e2bfb1;
+    --track:#ded4bd; --btn:#f6f0e1; --btnHover:#fbf7ec;
+    --chip:#e6ddc9; --shadow:0 1px 2px rgba(90,74,44,.07);
+    color-scheme:light;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{ -webkit-text-size-adjust:100%; }
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.62;
+    -webkit-font-smoothing:antialiased;padding-bottom:24px;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:0 12px 40px}
+  header{position:sticky;top:0;z-index:30;background:#e9e1cfef;border-bottom:1px solid var(--line)}
+  .hIn{max-width:820px;margin:0 auto;padding:9px 12px 8px}
+  .hTop{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .hTop h1{font-size:16px;margin:0;letter-spacing:.2px}
+  .hTop .sub{font-size:11.5px;color:var(--muted)}
+  .hRow{display:flex;align-items:center;gap:9px;margin-top:6px;flex-wrap:wrap}
+  .bar{flex:1;min-width:120px;height:8px;background:var(--track);border-radius:99px;overflow:hidden}
+  .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:99px;transition:width .3s}
+  .mini{font-size:12px;color:var(--muted);white-space:nowrap}
+  .mini b{color:var(--ink)}
+  nav.tabs{display:flex;gap:4px;margin-top:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  nav.tabs button{
+    flex:0 0 auto;font:inherit;font-size:12.5px;padding:6px 11px;border-radius:99px;
+    border:1px solid var(--line);background:var(--btn);color:var(--ink2);cursor:pointer;white-space:nowrap;
+  }
+  nav.tabs button[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+  main{max-width:820px;margin:0 auto;padding:12px}
+  section.tab{display:none}
+  section.tab.on{display:block}
+  h2{font-size:15px;margin:18px 0 9px}
+  h2:first-child{margin-top:4px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 13px;box-shadow:var(--shadow);margin-bottom:10px}
+  .btn{
+    font:inherit;font-size:13px;border:1px solid var(--line);background:var(--btn);color:var(--ink);
+    padding:8px 12px;border-radius:9px;cursor:pointer;min-height:40px;touch-action:manipulation;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn.p{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn.g{background:transparent}
+  .btn.big{width:100%;font-size:15px;font-weight:700;padding:13px;border-radius:11px}
+  .btnRow{display:flex;gap:8px;flex-wrap:wrap}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  @media (max-width:420px){.kpis{grid-template-columns:1fr 1fr}.kpis .kpi:last-child{grid-column:1 / -1}}
+  .kpi{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+  .kpi .k{font-size:11px;color:var(--muted)}
+  .kpi .v{font-size:15px;font-weight:700;margin-top:1px}
+  .kpi .v small{font-size:11px;font-weight:400;color:var(--muted)}
+  .tasks{display:grid;gap:8px;margin-top:2px}
+  .task{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 11px}
+  .task .st{
+    flex:0 0 auto;width:22px;height:22px;border-radius:99px;border:2px solid var(--line2);
+    display:flex;align-items:center;justify-content:center;font-size:12px;color:transparent;
+  }
+  .task.done .st{background:var(--ok);border-color:var(--ok);color:#fff}
+  .task .t1{display:block;font-size:13.5px;font-weight:600}
+  .task .t2{display:block;font-size:11.5px;color:var(--muted)}
+  .quizQ{font-size:15.5px;font-weight:600;margin:8px 0 12px;line-height:1.65}
+  .quizMeta{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .opts{display:grid;gap:8px}
+  .opt{
+    text-align:left;font:inherit;font-size:14.5px;padding:11px 12px;border-radius:10px;
+    background:var(--input);border:1px solid var(--line2);color:var(--ink);cursor:pointer;min-height:44px;
+    display:block;width:100%;touch-action:manipulation;
+  }
+  .opt.ok{background:var(--okSoft);border-color:var(--ok);color:var(--ok);font-weight:700}
+  .opt.bad{background:var(--badSoft);border-color:var(--bad);color:var(--bad)}
+  .fb{margin-top:11px;font-size:13.5px;font-weight:700}
+  .fb.good{color:var(--ok)} .fb.bad2{color:var(--bad)}
+  .fb .e{display:block;font-weight:400;color:var(--ink2);margin-top:4px;font-size:13px}
+  .score{font-size:24px;font-weight:700}
+  .score small{font-size:12.5px;color:var(--muted);font-weight:400;margin-left:6px}
+  .wlist{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--ink2)}
+  .wlist li{margin:6px 0}
+  .subjGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media (max-width:380px){.subjGrid{grid-template-columns:1fr}}
+  .sj{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:11px 12px;font:inherit;cursor:pointer;color:var(--ink)}
+  .sj .n{font-size:14px;font-weight:700}
+  .sj .c{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .acc{border:1px solid var(--line);border-radius:11px;background:var(--card);margin-bottom:8px;overflow:hidden}
+  .acc>summary{
+    cursor:pointer;padding:11px 13px;font-size:13.5px;font-weight:600;list-style:none;
+    display:flex;justify-content:space-between;gap:8px;align-items:center;
+  }
+  .acc>summary::-webkit-details-marker{display:none}
+  .acc>summary .s{font-size:11px;color:var(--muted);font-weight:400}
+  .acc .bd{padding:0 13px 12px;font-size:13px;color:var(--ink2);line-height:1.85}
+  .acc .bd p{margin:5px 0}
+  .wcard{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:8px}
+  .wcard .h{font-size:12px;color:var(--muted)}
+  .wcard .q{font-size:14px;font-weight:600;margin:3px 0}
+  .wcard .a{font-size:13px;color:var(--ok)}
+  .wcard .e{font-size:12.5px;color:var(--ink2);margin-top:3px}
+  .empty{font-size:13px;color:var(--muted);text-align:center;padding:18px 0}
+  .info{display:grid;gap:6px;font-size:13px}
+  .info div{display:flex;gap:8px}
+  .info .k{flex:0 0 92px;color:var(--muted)}
+  .info .v{flex:1;font-weight:600}
+  input[type=date]{
+    font:inherit;font-size:15px;padding:8px 10px;border-radius:9px;border:1px solid var(--line2);
+    background:var(--input);color:var(--ink);width:100%;
+  }
+  a{color:var(--brandInk)}
+  .lnk{display:block;text-decoration:none;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13.5px}
+  .lnk span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;word-break:break-all}
+  .timerRow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .clock{font-variant-numeric:tabular-nums;font-size:30px;font-weight:700}
+  .clock small{font-size:11.5px;font-weight:400;color:var(--muted);margin-left:4px}
+  .tbar{height:6px;background:var(--track);border-radius:99px;overflow:hidden;margin-top:9px}
+  .tbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .3s linear}
+  .toast{
+    position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(16px);
+    background:#3a352c;color:#f7f2e6;padding:9px 15px;border-radius:99px;font-size:12.5px;
+    opacity:0;pointer-events:none;transition:.22s;z-index:99;max-width:88vw;text-align:center;
+  }
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  .foot{font-size:11.5px;color:var(--muted);margin-top:18px;line-height:1.7}
+  .foot a{color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="hIn">
+    <div class="hTop">
+      <h1>AMI 海外联招 2027 · 第一类组</h1>
+      <span class="sub">缅甸 · 侨生 · 联合分发</span>
+    </div>
+    <div class="hRow">
+      <div class="bar"><i id="bar"></i></div>
+      <div class="mini" id="prog">已答 <b>0</b> / 180</div>
+      <div class="mini" id="cd">—</div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button type="button" data-tab="today" aria-selected="true">今日</button>
+      <button type="button" data-tab="practice" aria-selected="false">题库</button>
+      <button type="button" data-tab="cards" aria-selected="false">复习卡</button>
+      <button type="button" data-tab="wrong" aria-selected="false">错题本</button>
+      <button type="button" data-tab="plan" aria-selected="false">计划</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ============ 今日 ============ -->
+  <section class="tab on" id="tab-today">
+    <div class="card">
+      <div class="kpis">
+        <div class="kpi"><div class="k">今日已做</div><div class="v" id="kToday">0 <small>题</small></div></div>
+        <div class="kpi"><div class="k">今日正确</div><div class="v" id="kTodayR">—</div></div>
+        <div class="kpi"><div class="k">总正确率</div><div class="v" id="kAll">—</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:13px;color:var(--muted);margin-bottom:8px">今日任务（每天自动换题）</div>
+      <div class="tasks" id="taskList"></div>
+      <div style="margin-top:12px"><button type="button" class="btn p big" id="btnDaily">开始今日练习（10 题）</button></div>
+    </div>
+
+    <div class="card">
+      <div class="timerRow">
+        <div class="clock" id="clock">25:00<small id="clockS">专注</small></div>
+        <div class="btnRow" style="margin-left:auto">
+          <button type="button" class="btn" id="tStart">开始</button>
+          <button type="button" class="btn" id="tPause">暂停</button>
+          <button type="button" class="btn" id="tReset">归零</button>
+        </div>
+      </div>
+      <div class="tbar"><i id="tbar"></i></div>
+      <div style="font-size:11.5px;color:var(--muted);margin-top:8px">做一组题用 25 分钟，时间到会响三声。别一次学 3 小时，分成 25＋5 更容易记住。</div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:13px;color:var(--muted)">距离考试</div>
+      <div class="btnRow" style="align-items:center;margin-top:6px">
+        <input type="date" id="examDate" style="max-width:190px">
+        <span class="mini" id="examLeft"></span>
+      </div>
+      <div style="font-size:11.5px;color:var(--muted);margin-top:6px">日期以你的准考证为准，可以自己改，改完倒数会自动算。</div>
+    </div>
+  </section>
+
+  <!-- ============ 题库 ============ -->
+  <section class="tab" id="tab-practice">
+    <div id="quizBox">
+      <h2>按科目练</h2>
+      <div class="subjGrid" id="subjGrid"></div>
+      <h2>混合练习</h2>
+      <div class="btnRow">
+        <button type="button" class="btn p" data-mix="10">随机 10 题</button>
+        <button type="button" class="btn" data-mix="20">随机 20 题</button>
+        <button type="button" class="btn" data-mix="all">全部 180 题</button>
+      </div>
+      <div class="foot">题库共 180 题：国文 42、英文 42、数学 37、历史 29、地理 30。每次出题选项顺序都会打乱。</div>
+    </div>
+  </section>
+
+  <!-- ============ 复习卡 ============ -->
+  <section class="tab" id="tab-cards">
+    <h2>必背知识卡</h2>
+    <div id="cardList"></div>
+  </section>
+
+  <!-- ============ 错题本 ============ -->
+  <section class="tab" id="tab-wrong">
+    <h2>错题本</h2>
+    <div id="wrongList"></div>
+    <div class="btnRow" id="wrongBtns" style="margin-top:10px"></div>
+  </section>
+
+  <!-- ============ 计划 ============ -->
+  <section class="tab" id="tab-plan">
+    <h2>你的报名信息</h2>
+    <div class="card">
+      <div class="info">
+        <div><span class="k">入学年份</span><span class="v">2027 年</span></div>
+        <div><span class="k">申请地区</span><span class="v">缅甸地区</span></div>
+        <div><span class="k">申请身份</span><span class="v">海外侨生</span></div>
+        <div><span class="k">招生方式</span><span class="v">联合分发</span></div>
+        <div><span class="k">学制</span><span class="v">四年制大学</span></div>
+        <div><span class="k">报名学校</span><span class="v">仰光安美国际学校 AMI</span></div>
+        <div><span class="k">类组</span><span class="v">第一类组（文法商）</span></div>
+        <div><span class="k">准考证</span><span class="v" style="color:var(--ok)">已取得</span></div>
+      </div>
+    </div>
+
+    <h2>第一类组要考什么</h2>
+    <div class="card" style="font-size:13.5px">
+      第一类组（文法商）的联合分发考试科目是：<b>国文、英文、数学、历史、地理</b>。
+      <div style="color:var(--muted);font-size:12px;margin-top:6px">请再对一次你的准考证与简章：科目、日期、地点以准考证为准；这份文件只是学习工具，不是官方文件。</div>
+    </div>
+
+    <h2>周计划（跟着做就行）</h2>
+    <div id="planList"></div>
+
+    <h2>官方资源</h2>
+    <a class="lnk" href="https://www.overseas.ncnu.edu.tw/" target="_blank" rel="noopener">海外联合招生委员会（简章、榜单、重要日程）<span>overseas.ncnu.edu.tw</span></a>
+    <a class="lnk" href="https://www.edu.tw/" target="_blank" rel="noopener">台湾教育部<span>edu.tw</span></a>
+    <a class="lnk" href="https://tocfl.edu.tw/tocfl/" target="_blank" rel="noopener">TOCFL 华语文能力测验（部分校系会看）<span>tocfl.edu.tw</span></a>
+
+    <h2>这个文件怎么用</h2>
+    <div class="card" style="font-size:13px">
+      <p style="margin:4px 0">1. 每天打开，点<b>「开始今日练习」</b>做 10 题；做完会自动判分、给解析，错的进错题本。</p>
+      <p style="margin:4px 0">2. 错了的题去<b>「错题本」</b>重做，做对了才会消失。</p>
+      <p style="margin:4px 0">3. 空档时间翻<b>「复习卡」</b>，公式、成语、时间轴都在里面。</p>
+      <p style="margin:4px 0">4. 进度只存在你手机上（同一个浏览器）。换手机、清缓存会丢，重要的可以截图。</p>
+      <p style="margin:4px 0">5. 分享给别人：把这一个文件发过去就行，不用别的档案。</p>
+      <p style="margin:4px 0;color:var(--muted)">6. 手机打不开？用 Chrome / Safari 打开，别用微信或 QQ 内置浏览器。</p>
+      <div class="btnRow" style="margin-top:10px"><button type="button" class="btn g" id="btnResetAll">清空全部进度</button></div>
+      <p style="margin:6px 0;color:var(--muted);font-size:11.5px">清空只影响这台手机的这个浏览器，别人手机上的进度不受影响。</p>
+    </div>
+    <div class="foot">题目为按第一类组各科题型自行编写的练习题，不是联招真题；真题不公开。考试资讯一律以官方简章与你的准考证为准。</div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var KEY = "ami_joint2027_g1_v1";
+
+  /* ================= 题库 ================= */
+  var Q = [
+    /* ---------- 国文 30 ---------- */
+    {s:"国文",k:"字形",q:"下列词语用字完全正确的是？",o:["按部就班","按步就班","安步就班","按佈就班"],e:"「按部就班」指照次序一步一步来；「部」是门类、次序。"},
+    {s:"国文",k:"字义",q:"「迫不及待」的「及」是什么意思？",o:["等到","着急","赶上","以及"],e:"「及」在这里是「等到」；整句是急得不能再等。"},
+    {s:"国文",k:"字形",q:"下列成语写法正确的是？",o:["再接再厉","再接再励","再接再利","再接再力"],e:"「厉」通「砺」，磨刀石，比喻继续努力。"},
+    {s:"国文",k:"成语",q:"「脍炙人口」是什么意思？",o:["作品广受喜爱","食物很好吃","人口很多","价钱便宜"],e:"脍、炙都是美味，比喻诗文人人称赞。"},
+    {s:"国文",k:"成语",q:"「不耻下问」的「下」指的是？",o:["不如自己的人","下面","低下","下午"],e:"向地位或学问不如自己的人请教也不觉得羞耻。"},
+    {s:"国文",k:"词义",q:"「拂晓」是指一天中的什么时候？",o:["天亮之前","中午","傍晚","深夜"],e:"拂晓＝天快亮的时候。"},
+    {s:"国文",k:"成语",q:"「望尘莫及」形容什么？",o:["远远落后，追不上","看不到灰尘","灰尘很多","非常干净"],e:"只能看到前面的人扬起的尘土，比喻差距很大。"},
+    {s:"国文",k:"成语",q:"「雪中送炭」比喻？",o:["在最需要的时候帮助别人","冬天取暖","送人礼物","浪费东西"],e:"和「锦上添花」相反。"},
+    {s:"国文",k:"词语",q:"他「宁可」走路，也不搭计程车。这里的「宁可」意思是？",o:["宁愿","必须","可以","因为"],e:"表示两相比较后的选择。"},
+    {s:"国文",k:"语法",q:"「这件衣服不但便宜，而且好看。」这句用了什么关系？",o:["递进","转折","因果","假设"],e:"「不但……而且」是由轻到重的递进。"},
+    {s:"国文",k:"语法",q:"「虽然下雨，他还是去了。」这句是什么关系？",o:["转折","递进","因果","选择"],e:"「虽然……还是」表示前后相反。"},
+    {s:"国文",k:"语法",q:"「与其在家发呆，不如出去走走。」这句表示？",o:["选择","因果","递进","条件"],e:"「与其……不如」是取舍选择。"},
+    {s:"国文",k:"词语",q:"「以免忘记，我先写下来。」的「以免」是？",o:["为了避免","因为","所以","而且"],e:"「以免」后面接不想发生的结果。"},
+    {s:"国文",k:"词语",q:"「至于这件事，我们明天再谈。」的「至于」作用是？",o:["转换话题","表示原因","表示转折","表示结果"],e:"从一件事转到另一件事。"},
+    {s:"国文",k:"国学",q:"《论语》记录的是谁的言行？",o:["孔子及其弟子","孟子","老子","庄子"],e:"由孔子弟子及再传弟子编纂。"},
+    {s:"国文",k:"文学",q:"被称为「诗仙」的是？",o:["李白","杜甫","王维","白居易"],e:"李白诗风飘逸，称诗仙；杜甫称诗圣。"},
+    {s:"国文",k:"文学",q:"被称为「诗圣」的是？",o:["杜甫","李白","苏轼","屈原"],e:"杜甫诗作反映社会现实，称诗圣。"},
+    {s:"国文",k:"国学",q:"《史记》的作者是？",o:["司马迁","班固","司马光","左丘明"],e:"《史记》是第一部纪传体通史。"},
+    {s:"国文",k:"文学",q:"下列哪一位「不属于」唐宋八大家？",o:["李白","韩愈","柳宗元","苏轼"],e:"唐宋八大家是散文家，李白是诗人。"},
+    {s:"国文",k:"文学",q:"「词」的别称是？",o:["长短句","乐府","古诗","骈文"],e:"词句子长短不一，故称长短句。"},
+    {s:"国文",k:"阅读",q:"「父亲每天清晨五点起床，先到田里看一遍，再回家吃早饭。他很少说话，但田里的每一道水沟、每一棵果树，他都记得清清楚楚。」父亲的职业最可能是？",o:["农夫","老师","司机","医生"],e:"从「田里」「水沟」「果树」可判断。"},
+    {s:"国文",k:"阅读",q:"承上题，「他很少说话」表现出父亲怎样的形象？",o:["沉默寡言、踏实做事","不会说话","生病了","在生气"],e:"少说话但把田里的事记得清清楚楚。"},
+    {s:"国文",k:"阅读",q:"承上题，从这段文字可知父亲？",o:["非常熟悉自己的工作","讨厌工作","常出门旅行","不爱家人"],e:"他记得每一道水沟，说明熟悉。"},
+    {s:"国文",k:"阅读",q:"「这座小镇原本只有一条街，后来因为铁路开通，车站附近慢慢出现旅馆、餐馆和商店。十年之间，人口增加了一倍，房价也跟着上涨。」小镇改变的主要原因是？",o:["铁路开通","盖了学校","发现石油","发生战争"],e:"文中明说「因为铁路开通」。"},
+    {s:"国文",k:"阅读",q:"承上题，「房价也跟着上涨」是因为？",o:["人口变多","房子变旧","政府规定","游客变少"],e:"人口增加一倍，需求变大。"},
+    {s:"国文",k:"阅读",q:"承上题，这段文字主要在说什么？",o:["小镇的发展过程","火车的构造","房价太高的原因","人口为什么少"],e:"整段围绕小镇如何发展。"},
+    {s:"国文",k:"成语",q:"「他的成绩突飞猛进」是什么意思？",o:["进步非常快","退步了","没有变化","突然消失"],e:"突飞猛进＝进步迅速。"},
+    {s:"国文",k:"成语",q:"「这件事理所当然」是什么意思？",o:["本来就该这样","很奇怪","不可能","很困难"],e:"理所当然＝按道理就应该如此。"},
+    {s:"国文",k:"词语",q:"「请你再斟酌一下」的「斟酌」意思是？",o:["仔细考虑","减价","拒绝","加快"],e:"斟酌＝反复考虑、衡量。"},
+    {s:"国文",k:"成语",q:"「他三番两次提醒我」的「三番两次」意思是？",o:["很多次","正好三次","偶尔","从来没有"],e:"表示次数多，不是确数。"},
+
+    /* ---------- 英文 30 ---------- */
+    {s:"英文",k:"单字",q:"It's ___ today, so we stayed home.",o:["rainy","rain","rains","raining"],e:"be 动词后接形容词 rainy。"},
+    {s:"英文",k:"介词",q:"She is good ___ math.",o:["at","in","on","for"],e:"be good at + 名词/动名词。"},
+    {s:"英文",k:"时态",q:"I have lived here ___ 2019.",o:["since","for","from","during"],e:"since + 时间点，for + 一段时间。"},
+    {s:"英文",k:"比较",q:"He is ___ than his brother.",o:["taller","tall","tallest","more tall"],e:"than 前用比较级 taller。"},
+    {s:"英文",k:"比较",q:"This book is ___ interesting than that one.",o:["more","most","much","many"],e:"多音节形容词比较级用 more。"},
+    {s:"英文",k:"片语",q:"I'm looking forward ___ hearing from you.",o:["to","for","at","on"],e:"look forward to + V-ing。"},
+    {s:"英文",k:"单字",q:"The meeting was ___ because of the storm.",o:["cancelled","cancel","cancelling","cancels"],e:"被动语态，用过去分词。"},
+    {s:"英文",k:"副词",q:"She speaks English ___.",o:["fluently","fluent","fluency","more fluent"],e:"修饰动词用副词。"},
+    {s:"英文",k:"条件句",q:"If it ___ tomorrow, we will stay home.",o:["rains","will rain","rained","raining"],e:"if 从句用现在式代替未来。"},
+    {s:"英文",k:"间接问句",q:"He asked me where I ___.",o:["lived","live","living","lives"],e:"间接问句时态往后推。"},
+    {s:"英文",k:"主谓一致",q:"Neither Tom nor his friends ___ coming.",o:["are","is","was","be"],e:"nor 后面接复数，动词用 are。"},
+    {s:"英文",k:"假设",q:"I wish I ___ taller.",o:["were","am","is","be"],e:"wish 后面用假设语气 were。"},
+    {s:"英文",k:"被动",q:"The homework ___ by the students every day.",o:["is done","does","doing","do"],e:"被动语态 be + p.p.。"},
+    {s:"英文",k:"时态",q:"It's the first time I ___ here.",o:["have been","am","was","will be"],e:"It's the first time + 现在完成式。"},
+    {s:"英文",k:"句型",q:"She made me ___ the truth.",o:["tell","to tell","telling","told"],e:"make + 人 + 原形动词。"},
+    {s:"英文",k:"祈使",q:"___ hard, and you will succeed.",o:["Work","Working","To work","Worked"],e:"祈使句 + and + 结果。"},
+    {s:"英文",k:"片语",q:"He is used to ___ up early.",o:["getting","get","got","gets"],e:"be used to + V-ing＝习惯于。"},
+    {s:"英文",k:"关系代名词",q:"The book ___ I bought yesterday is very useful.",o:["which","who","what","whose"],e:"先行词是物，用 which（或 that）。"},
+    {s:"英文",k:"阅读",q:"Many students think that studying longer means learning more. However, research shows that taking short breaks helps the brain remember information better. According to the passage, what helps memory?",o:["short breaks","longer hours","no sleep","loud music"],e:"文章说短休息帮助记忆。"},
+    {s:"英文",k:"阅读",q:"承上题，A 25-minute study session followed by a 5-minute break is described as ___.",o:["more effective","useless","too short","only for children"],e:"文中说比连续读两小时更有效。"},
+    {s:"英文",k:"单字",q:"承上题，The word「effective」is closest in meaning to ___.",o:["useful","difficult","boring","expensive"],e:"effective＝有效的、有用的。"},
+    {s:"英文",k:"阅读",q:"The town of Bagan in Myanmar is famous for its thousands of ancient temples. Every year, visitors come to watch the sunrise over the pagodas. However, too many visitors can damage the old buildings, so the government has made some rules. Bagan is famous for ___.",o:["ancient temples","beaches","snow","shopping malls"],e:"文章第一句就说寺庙。"},
+    {s:"英文",k:"阅读",q:"承上题，Why did the government make rules?",o:["to protect the buildings","to earn money","to build hotels","to stop tourism"],e:"因为游客太多会破坏老建筑。"},
+    {s:"英文",k:"阅读",q:"承上题，Visitors come to watch ___.",o:["the sunrise","the sunset","a football game","the market"],e:"watch the sunrise over the pagodas。"},
+    {s:"英文",k:"对话",q:"A: Thank you so much. B: ___",o:["You're welcome.","Never mind.","I'm sorry.","Good luck."],e:"回应感谢用 You're welcome。"},
+    {s:"英文",k:"对话",q:"A: How do you go to school? B: ___",o:["By bus.","At seven.","Very well.","Yes, I do."],e:"问方式，答 by＋交通工具。"},
+    {s:"英文",k:"对话",q:"A: Would you like some tea? B: ___（礼貌拒绝）",o:["No, thanks.","Yes, I did.","I don't know.","That's right."],e:"礼貌拒绝用 No, thanks。"},
+    {s:"英文",k:"对话",q:"A: I'm sorry I'm late. B: ___",o:["That's all right.","You're welcome.","Of course.","Not at all."],e:"回应道歉用 That's all right。"},
+    {s:"英文",k:"对话",q:"A: What's the weather like? B: ___",o:["It's sunny.","I like it.","Yes, it is.","On Monday."],e:"问天气，答天气状况。"},
+    {s:"英文",k:"对话",q:"A: Could you help me? B: ___",o:["Sure.","You're right.","It's mine.","Not yet."],e:"答应帮忙说 Sure。"},
+
+    /* ---------- 数学 25 ---------- */
+    {s:"数学",k:"整数",q:"计算 (-3) + 5 - (-2) = ?",o:["4","0","10","-10"],e:"-3+5=2，2+2=4。"},
+    {s:"数学",k:"分数",q:"计算 2/3 + 1/6 = ?",o:["5/6","3/9","1/2","7/6"],e:"通分：4/6+1/6=5/6。"},
+    {s:"数学",k:"指数",q:"计算 (-2)³ × (-1)⁴ = ?",o:["-8","8","-16","16"],e:"(-8)×1=-8。"},
+    {s:"数学",k:"方程",q:"解 3x - 5 = 10，x = ?",o:["5","15","3","-5"],e:"3x=15，x=5。"},
+    {s:"数学",k:"方程",q:"解 2(x - 1) = x + 3，x = ?",o:["5","1","3","7"],e:"2x-2=x+3，x=5。"},
+    {s:"数学",k:"方程",q:"若 x/2 + 3 = 7，则 x = ?",o:["8","4","10","2"],e:"x/2=4，x=8。"},
+    {s:"数学",k:"二次",q:"x² - 5x + 6 = 0 的解是？",o:["2 和 3","-2 和 -3","1 和 6","-1 和 -6"],e:"(x-2)(x-3)=0。"},
+    {s:"数学",k:"几何",q:"直角三角形的两股为 3、4，斜边为？",o:["5","6","7","25"],e:"3²+4²=25，斜边 5。"},
+    {s:"数学",k:"几何",q:"圆半径 5，面积为？",o:["25π","10π","5π","50π"],e:"面积＝πr²＝25π。"},
+    {s:"数学",k:"几何",q:"三角形的内角和是？",o:["180°","90°","360°","270°"],e:"平面三角形内角和 180°。"},
+    {s:"数学",k:"指数",q:"化简 x² · x³ = ?",o:["x⁵","x⁶","x⁹","2x⁵"],e:"同底相乘指数相加。"},
+    {s:"数学",k:"指数",q:"若 2ˣ = 16，则 x = ?",o:["4","8","3","2"],e:"16=2⁴。"},
+    {s:"数学",k:"百分",q:"商品原价 800 元，打八折后是多少？",o:["640 元","720 元","160 元","560 元"],e:"800×0.8=640。"},
+    {s:"数学",k:"百分",q:"30 的 20% 是多少？",o:["6","3","60","0.6"],e:"30×0.2=6。"},
+    {s:"数学",k:"统计",q:"4、6、8、10 的平均数？",o:["7","6","8","28"],e:"(4+6+8+10)÷4=7。"},
+    {s:"数学",k:"统计",q:"3、7、9、11、15 的中位数？",o:["9","7","11","8"],e:"由小排好，中间是 9。"},
+    {s:"数学",k:"机率",q:"掷一颗骰子，出现偶数的机率？",o:["1/2","1/3","1/6","2/3"],e:"偶数有 2、4、6，共 3/6。"},
+    {s:"数学",k:"比例",q:"3 : x = 6 : 8，则 x = ?",o:["4","6","8","16"],e:"6x=24，x=4。"},
+    {s:"数学",k:"代数",q:"若 a = -2、b = 3，则 a² + b = ?",o:["7","1","-1","5"],e:"4+3=7。"},
+    {s:"数学",k:"代数",q:"化简 2(x + 3) - (x - 1) = ?",o:["x + 7","x + 5","3x + 7","x + 1"],e:"2x+6-x+1=x+7。"},
+    {s:"数学",k:"速率",q:"火车 2 小时走 180 km，平均速率是？",o:["90 km/h","180 km/h","360 km/h","60 km/h"],e:"180÷2=90。"},
+    {s:"数学",k:"几何",q:"长方形长 8、宽 5，周长是？",o:["26","40","13","80"],e:"2×(8+5)=26。"},
+    {s:"数学",k:"几何",q:"正方形边长 6，对角线长？",o:["6√2","12","36","6"],e:"对角线＝边长×√2。"},
+    {s:"数学",k:"函数",q:"若 f(x) = 2x + 1，则 f(3) = ?",o:["7","5","6","9"],e:"2×3+1=7。"},
+    {s:"数学",k:"不等式",q:"2x - 3 > 5 的解是？",o:["x > 4","x < 4","x > 1","x < 1"],e:"2x>8，x>4。"},
+
+    /* ---------- 历史 17 ---------- */
+    {s:"历史",k:"台湾史",q:"1895 年清朝与日本签订哪个条约，割让台湾？",o:["马关条约","南京条约","天津条约","辛丑条约"],e:"甲午战争后签马关条约。"},
+    {s:"历史",k:"台湾史",q:"台湾在 1895–1945 年间受哪一国统治？",o:["日本","英国","荷兰","西班牙"],e:"日本统治五十年。"},
+    {s:"历史",k:"台湾史",q:"1662 年郑成功驱逐了哪一国的势力？",o:["荷兰","西班牙","葡萄牙","英国"],e:"荷兰人占据台湾南部三十八年。"},
+    {s:"历史",k:"台湾史",q:"郑氏政权在台湾建立于几世纪？",o:["17 世纪","15 世纪","19 世纪","20 世纪"],e:"1661 年登陆，属 17 世纪。"},
+    {s:"历史",k:"台湾史",q:"1885 年台湾建省，首任巡抚是？",o:["刘铭传","沈葆桢","郑成功","施琅"],e:"刘铭传推动铁路、电报等建设。"},
+    {s:"历史",k:"台湾史",q:"1945 年二战结束后，台湾由谁接收？",o:["中华民国政府","日本","美国","英国"],e:"依开罗宣言与波茨坦宣言。"},
+    {s:"历史",k:"中国史",q:"秦始皇统一中国后推行什么措施？",o:["书同文、车同轨","科举制度","行省制度","内阁制"],e:"统一文字、度量衡、车轨。"},
+    {s:"历史",k:"中国史",q:"科举制度始于哪一朝？",o:["隋朝","汉朝","唐朝","宋朝"],e:"隋炀帝设进士科。"},
+    {s:"历史",k:"中国史",q:"「丝绸之路」大约形成于？",o:["汉代","唐代","宋代","明代"],e:"汉武帝时张骞通西域。"},
+    {s:"历史",k:"中国史",q:"元朝在地方推行的制度是？",o:["行省制度","郡县制度","州府制度","州县制度"],e:"行省制是后世省制的由来。"},
+    {s:"历史",k:"中国史",q:"清末「自强运动」大约开始于？",o:["1860 年代","1910 年代","1790 年代","1930 年代"],e:"鸦片战争后，1860 年代推动洋务。"},
+    {s:"历史",k:"中国史",q:"中华民国成立于哪一年？",o:["1912 年","1911 年","1949 年","1905 年"],e:"1912 年 1 月 1 日。"},
+    {s:"历史",k:"世界史",q:"工业革命最早发生在？",o:["英国","法国","德国","美国"],e:"18 世纪后半的英国。"},
+    {s:"历史",k:"世界史",q:"第二次世界大战结束于？",o:["1945 年","1939 年","1918 年","1950 年"],e:"1945 年 8 月日本投降。"},
+    {s:"历史",k:"世界史",q:"文艺复兴起源于？",o:["意大利","英国","法国","德国"],e:"14 世纪意大利城邦。"},
+    {s:"历史",k:"世界史",q:"美国独立宣言发表于？",o:["1776 年","1789 年","1815 年","1861 年"],e:"1776 年 7 月 4 日。"},
+    {s:"历史",k:"世界史",q:"冷战时期对立的两大阵营领袖是？",o:["美国与苏联","美国与日本","英国与法国","中国与印度"],e:"资本主义阵营对共产主义阵营。"},
+
+    /* ---------- 地理 18 ---------- */
+    {s:"地理",k:"台湾",q:"台湾最高峰是？",o:["玉山","阿里山","雪山","合欢山"],e:"玉山 3952 公尺。"},
+    {s:"地理",k:"台湾",q:"台湾最长的河川是？",o:["浊水溪","高屏溪","淡水河","大甲溪"],e:"浊水溪约 186 公里。"},
+    {s:"地理",k:"台湾",q:"台湾的气候类型主要属于？",o:["副热带与热带季风气候","温带海洋性气候","沙漠气候","寒带气候"],e:"高温多雨，夏秋有台风。"},
+    {s:"地理",k:"台湾",q:"北回归线通过台湾的哪两个县？",o:["嘉义与花莲","台北与基隆","高雄与屏东","台中与南投"],e:"北回归线标志在嘉义水上与花莲。"},
+    {s:"地理",k:"台湾",q:"中央山脉与海岸山脉之间的谷地是？",o:["花东纵谷","宜兰平原","台中盆地","澎湖群岛"],e:"花东纵谷是板块交界地带。"},
+    {s:"地理",k:"台湾",q:"台湾最大的平原是？",o:["嘉南平原","宜兰平原","花东纵谷","台北盆地"],e:"嘉南平原是重要农业区。"},
+    {s:"地理",k:"中国",q:"中国最长的河流是？",o:["长江","黄河","珠江","黑龙江"],e:"长江约 6300 公里。"},
+    {s:"地理",k:"中国",q:"黄土高原主要位于哪条河流的中游？",o:["黄河","长江","珠江","淮河"],e:"黄河中游泥沙主要来源。"},
+    {s:"地理",k:"中国",q:"下列哪一地区人口密度最低？",o:["青藏高原","华北平原","长江三角洲","珠江三角洲"],e:"高寒缺氧，人口稀少。"},
+    {s:"地理",k:"中国",q:"秦岭—淮河一线大致是中国的？",o:["南方与北方的分界","东方与西方的分界","高原与平原的分界","沿海与内陆的分界"],e:"也是 1 月 0°C 等温线附近。"},
+    {s:"地理",k:"世界",q:"世界上面积最大的海洋是？",o:["太平洋","大西洋","印度洋","北冰洋"],e:"约占地球表面三分之一。"},
+    {s:"地理",k:"世界",q:"世界上面积最大的国家是？",o:["俄罗斯","加拿大","中国","美国"],e:"俄罗斯横跨欧亚。"},
+    {s:"地理",k:"世界",q:"东南亚面积最大的岛国是？",o:["印尼","菲律宾","马来西亚","泰国"],e:"印尼由一万七千多个岛屿组成。"},
+    {s:"地理",k:"世界",q:"亚马孙雨林主要位于哪个国家？",o:["巴西","印度","印尼","刚果"],e:"巴西占雨林面积最大部分。"},
+    {s:"地理",k:"地图",q:"台湾大致位于？",o:["东经 120 度、北纬 23 度附近","西经 120 度","东经 60 度","北纬 60 度"],e:"北半球、东半球。"},
+    {s:"地理",k:"气候",q:"热带雨林气候的特征是？",o:["全年高温多雨","冬冷夏热","全年干燥","四季分明"],e:"位于赤道附近。"},
+    {s:"地理",k:"气候",q:"季风气候主要因为什么而形成？",o:["海陆热力性质差异","地球自转","地球公转","洋流"],e:"夏季陆地热、海洋凉，风由海吹向陆。"},
+    {s:"地理",k:"地图",q:"比例尺 1:50000，图上 2 公分代表实际多少？",o:["1 公里","2 公里","5 公里","10 公里"],e:"2×50000=100000 公分＝1 公里。"},
+
+    /* ---------- 扩充：国文 ---------- */
+    {s:"国文",k:"成语",q:"「饮水思源」比喻什么？",o:["不忘本、记得恩情","喜欢喝水","来源不明","节省用水"],e:"喝水要想到水的来源，比喻不忘本。"},
+    {s:"国文",k:"成语",q:"「三思而行」是什么意思？",o:["做事前反复考虑","走三步","思考三次","动作很慢"],e:"「三」表示多次，做事前多想。"},
+    {s:"国文",k:"成语",q:"「一鸣惊人」形容？",o:["平时不出色，一下子做出惊人成绩","鸟叫声很大","突然生气","第一次就失败"],e:"比喻平时没表现，一出手就让人惊讶。"},
+    {s:"国文",k:"成语",q:"「不胫而走」的「胫」指？",o:["小腿","脖子","手臂","脚掌"],e:"没有腿却能跑，形容消息传得很快。"},
+    {s:"国文",k:"文学",q:"《红楼梦》的作者是？",o:["曹雪芹","吴承恩","罗贯中","施耐庵"],e:"《红楼梦》前八十回为曹雪芹所写。"},
+    {s:"国文",k:"文学",q:"《三国演义》的作者是？",o:["罗贯中","曹雪芹","吴承恩","施耐庵"],e:"《三国演义》为罗贯中所著。"},
+    {s:"国文",k:"文学",q:"唐宋古文运动的倡导者是？",o:["韩愈、柳宗元","李白、杜甫","苏轼、辛弃疾","王维、孟浩然"],e:"提倡恢复先秦两汉的散文。"},
+    {s:"国文",k:"文学",q:"「词」这种文体兴盛于哪一朝？",o:["宋代","汉代","唐代","明代"],e:"词至宋代达到高峰。"},
+    {s:"国文",k:"文学",q:"「绝句」每首几句？",o:["四句","八句","两句","六句"],e:"绝句四句，律诗八句。"},
+    {s:"国文",k:"文学",q:"「赋」是什么？",o:["介于诗与散文之间的文体","一种乐器","一种官职","一种字体"],e:"铺陈描写，讲究辞采。"},
+    {s:"国文",k:"国学",q:"「六书」中的「象形」是指？",o:["用线条画出物体形状","借字表音","组合两个意思","加偏旁说明"],e:"如日、月、山、水。"},
+    {s:"国文",k:"成语",q:"「青出于蓝」比喻？",o:["学生超过老师","颜色变深","年轻人不懂事","植物长得快"],e:"出自《荀子》，青从蓝草中提炼却比蓝更深。"},
+
+    /* ---------- 扩充：英文 ---------- */
+    {s:"英文",k:"副词",q:"He has ___ finished his homework.",o:["already","yet","still","ever"],e:"肯定句用 already；yet 多用于疑问与否定。"},
+    {s:"英文",k:"附加",q:"I don't like coffee, and my sister doesn't ___.",o:["either","too","also","neither"],e:"否定句句尾用 either。"},
+    {s:"英文",k:"时态",q:"She ___ TV when I called.",o:["was watching","watches","watch","is watching"],e:"过去某时刻正在进行，用过去进行式。"},
+    {s:"英文",k:"最高级",q:"This is the ___ book I have ever read.",o:["best","better","good","most good"],e:"ever 搭配最高级。"},
+    {s:"英文",k:"助动词",q:"You had better ___ now.",o:["go","to go","going","went"],e:"had better + 原形动词。"},
+    {s:"英文",k:"关系代名词",q:"The girl ___ is singing is my sister.",o:["who","which","whose","what"],e:"先行词是人，用 who。"},
+    {s:"英文",k:"介词",q:"We have been friends ___ ten years.",o:["for","since","from","at"],e:"for + 一段时间。"},
+    {s:"英文",k:"假设",q:"If I ___ you, I would apologize.",o:["were","am","was","be"],e:"与现在事实相反用 were。"},
+    {s:"英文",k:"介词",q:"He is interested ___ science.",o:["in","on","at","for"],e:"be interested in。"},
+    {s:"英文",k:"动词",q:"My father ___ me to study harder.",o:["advised","suggested","hoped","let"],e:"advise sb. to do；suggest 不接 to do。"},
+    {s:"英文",k:"对话",q:"A: How long have you lived here? B: ___",o:["For three years.","Three years ago.","In 2020.","Yes, I have."],e:"问「多久」答 for＋一段时间。"},
+    {s:"英文",k:"对话",q:"A: Let's go shopping. B: ___",o:["Good idea.","Yes, I did.","No, thank you very much.","You're welcome."],e:"提议用 Good idea 回应。"},
+
+    /* ---------- 扩充：数学 ---------- */
+    {s:"数学",k:"整数",q:"计算 12 ÷ (-4) = ?",o:["-3","3","-48","48"],e:"正负相除得负。"},
+    {s:"数学",k:"分数",q:"计算 3/4 - 1/2 = ?",o:["1/4","1/2","3/4","5/4"],e:"通分 3/4-2/4=1/4。"},
+    {s:"数学",k:"方程",q:"解 5x + 2 = 17，x = ?",o:["3","5","15","19"],e:"5x=15，x=3。"},
+    {s:"数学",k:"二次",q:"若 x² = 49，则 x = ?",o:["7 或 -7","7","-7","49"],e:"平方根有正负两个。"},
+    {s:"数学",k:"几何",q:"三角形底 6、高 4，面积是？",o:["12","24","10","20"],e:"6×4÷2=12。"},
+    {s:"数学",k:"几何",q:"圆直径 10，周长是？",o:["10π","5π","100π","20π"],e:"周长＝πd＝10π。"},
+    {s:"数学",k:"根号",q:"化简 √75 = ?",o:["5√3","3√5","25√3","15"],e:"75=25×3，√75=5√3。"},
+    {s:"数学",k:"不等式",q:"3x - 2 > 7 的解是？",o:["x > 3","x < 3","x > 5","x < 5"],e:"3x>9，x>3。"},
+    {s:"数学",k:"统计",q:"5 个人平均 60 分，总分是？",o:["300","60","12","120"],e:"平均×人数＝总分。"},
+    {s:"数学",k:"机率",q:"掷一枚硬币两次，两次都正面的机率？",o:["1/4","1/2","1/3","2/3"],e:"1/2×1/2=1/4。"},
+    {s:"数学",k:"数列",q:"数列 2、5、8、11，第 5 项是？",o:["14","13","15","12"],e:"每次加 3。"},
+    {s:"数学",k:"比例",q:"若 a : b = 2 : 3，且 a = 8，则 b = ?",o:["12","6","16","24"],e:"2 份是 8，1 份是 4，3 份是 12。"},
+
+    /* ---------- 扩充：历史 ---------- */
+    {s:"历史",k:"台湾史",q:"1624 年占据台湾南部的欧洲国家是？",o:["荷兰","西班牙","葡萄牙","英国"],e:"荷兰人在台南安平建城。"},
+    {s:"历史",k:"台湾史",q:"1683 年清朝派谁攻取台湾？",o:["施琅","郑成功","刘铭传","沈葆桢"],e:"施琅率水师攻台，郑氏投降。"},
+    {s:"历史",k:"台湾史",q:"1895 年台湾民主国的领导者之一是？",o:["丘逢甲","刘铭传","施琅","郑成功"],e:"割台后短暂成立的政权。"},
+    {s:"历史",k:"台湾史",q:"1930 年台湾原住民抗日的著名事件是？",o:["雾社事件","牡丹社事件","林爽文事件","噍吧哖事件"],e:"赛德克族莫那鲁道领导。"},
+    {s:"历史",k:"中国史",q:"秦朝统一后通行的标准字体是？",o:["小篆","楷书","行书","隶书"],e:"书同文，以小篆为标准。"},
+    {s:"历史",k:"中国史",q:"张骞出使西域，开启了哪条贸易道路？",o:["丝绸之路","香料之路","茶马古道","京杭运河"],e:"汉代开始，连接中国与中亚、欧洲。"},
+    {s:"历史",k:"中国史",q:"明朝七次下西洋的是？",o:["郑和","张骞","玄奘","班超"],e:"1405 年起，最远到达非洲东岸。"},
+    {s:"历史",k:"中国史",q:"鸦片战争发生于哪一年？",o:["1840 年","1839 年","1856 年","1894 年"],e:"1840 年，战后签南京条约。"},
+    {s:"历史",k:"世界史",q:"法国大革命开始于？",o:["1789 年","1776 年","1815 年","1848 年"],e:"攻占巴士底狱。"},
+    {s:"历史",k:"世界史",q:"第一次世界大战发生于？",o:["1914–1918 年","1939–1945 年","1900–1905 年","1870–1871 年"],e:"导火线是塞拉耶佛事件。"},
+    {s:"历史",k:"世界史",q:"联合国成立于哪一年？",o:["1945 年","1919 年","1950 年","1939 年"],e:"二战结束后成立，取代国际联盟。"},
+    {s:"历史",k:"世界史",q:"罗马帝国的首都是？",o:["罗马","雅典","君士坦丁堡","巴黎"],e:"帝国后期另设君士坦丁堡为东都。"},
+
+    /* ---------- 扩充：地理 ---------- */
+    {s:"地理",k:"台湾",q:"台湾东岸紧邻的海洋是？",o:["太平洋","台湾海峡","南海","东海"],e:"西边才是台湾海峡。"},
+    {s:"地理",k:"台湾",q:"台湾海峡位于台湾与哪一地区之间？",o:["福建","广东","浙江","海南"],e:"最窄处约 130 公里。"},
+    {s:"地理",k:"台湾",q:"台湾最大的水库是？",o:["曾文水库","石门水库","翡翠水库","日月潭"],e:"位于嘉义，供应嘉南地区。"},
+    {s:"地理",k:"台湾",q:"台湾过去产量丰富、现已停采的矿产是？",o:["煤","石油","黄金","铁矿"],e:"北部矿区曾盛产煤矿。"},
+    {s:"地理",k:"中国",q:"中国最大的盆地是？",o:["塔里木盆地","四川盆地","准噶尔盆地","柴达木盆地"],e:"位于新疆南部。"},
+    {s:"地理",k:"中国",q:"中国最大的岛屿是？",o:["台湾岛","海南岛","崇明岛","舟山岛"],e:"台湾岛约 3.6 万平方公里。"},
+    {s:"地理",k:"世界",q:"世界最大的沙漠是？",o:["撒哈拉沙漠","戈壁","塔克拉玛干","阿拉伯沙漠"],e:"位于非洲北部。"},
+    {s:"地理",k:"世界",q:"世界最高峰是？",o:["珠穆朗玛峰","乔戈里峰","玉山","白朗峰"],e:"位于中国与尼泊尔边界。"},
+    {s:"地理",k:"世界",q:"尼罗河流经哪一洲？",o:["非洲","亚洲","欧洲","南美洲"],e:"注入地中海。"},
+    {s:"地理",k:"世界",q:"欧洲最长的河流是？",o:["伏尔加河","多瑙河","莱茵河","塞纳河"],e:"注入里海。"},
+    {s:"地理",k:"气候",q:"季风气候夏季的风向是？",o:["由海洋吹向陆地","由陆地吹向海洋","由北向南","由西向东"],e:"夏季陆热海凉，风从海上来，多雨。"},
+    {s:"地理",k:"地图",q:"等高线密集的地方表示？",o:["坡度陡","坡度缓","是平地","是海洋"],e:"等高线越密，高度变化越快。"}
+  ];
+
+  /* ================= 复习卡 ================= */
+  var CARDS = [
+    {s:"国文",t:"常考错别字",b:"按部就班（非按步）、再接再厉（非励）、迫不及待（非急）、一如既往（非继往）、不径而走→不胫而走、名列前矛→名列前茅。"},
+    {s:"国文",t:"成语五组辨析",b:"①脍炙人口（作品受喜爱）②雪中送炭（及时帮助）③锦上添花（好上更好）④望尘莫及（远远落后）⑤相得益彰（互相衬托更好）。"},
+    {s:"国文",t:"国学常识速记",b:"《论语》孔子及弟子／《史记》司马迁（纪传体通史）／《资治通鉴》司马光（编年体）／诗仙李白、诗圣杜甫／唐宋八大家：韩柳欧阳修、三苏、王安石、曾巩。"},
+    {s:"国文",t:"文言虚词",b:"之：的／代词／取消句子独立性。而：并且／但是／就。以：用／因为／来。其：他的／大概／难道。于：在／对／比。"},
+    {s:"国文",t:"阅读题技巧",b:"先看题干关键词，再回原文定位；选项里出现「全部」「一定」「从来」这类绝对词，多半是错的；答案通常是原文某句的同义改写。"},
+    {s:"英文",t:"时态四条线",b:"现在简单（习惯）／现在进行（正在）／现在完成（have+p.p. 影响到现在）／过去简单（已完成的时间点）。看到 since/for 优先考虑现在完成。"},
+    {s:"英文",t:"被动语态",b:"be + p.p.，时态看 be：is done（现在）／was done（过去）／has been done（现在完成）／will be done（未来）。"},
+    {s:"英文",t:"关系子句",b:"先行词是人→who/that；是物→which/that；所属→whose；地点→where；时间→when。逗号后的非限定用法不能改 that。"},
+    {s:"英文",t:"比较级公式",b:"短字加 -er（taller），长字用 more（more interesting）；最高级 the tallest / the most interesting；比较级常配 than，最高级常配 in/of。"},
+    {s:"英文",t:"常见片语",b:"be good at／look forward to + V-ing／be used to + V-ing（习惯）／used to + 原形（以前）／make sb. do／let sb. do／help sb. (to) do。"},
+    {s:"英文",t:"假设语气",b:"与现在事实相反：If + 过去式, would + 原形（If I were you, I would...）。wish 后面也用过去式：I wish I were taller。"},
+    {s:"数学",t:"必背公式",b:"长方形面积 长×宽；三角形 底×高÷2；圆面积 πr²、周长 2πr；梯形 (上底+下底)×高÷2；正方形对角线＝边长×√2。"},
+    {s:"数学",t:"一元二次",b:"解法：因式分解 → 公式 x = (-b ± √(b²-4ac)) / 2a。判别式 b²-4ac：>0 两解、=0 一解、<0 无实解。根与系数：两解和＝-b/a，积＝c/a。"},
+    {s:"数学",t:"指数与根号",b:"a^m × a^n = a^(m+n)；a^m ÷ a^n = a^(m-n)；(a^m)^n = a^(mn)；a^0 = 1。√(a²b) = a√b，例 √48 = 4√3。"},
+    {s:"数学",t:"百分与折扣",b:"打八折＝×0.8；涨价 20% ＝×1.2；先打八折再九折＝×0.72。求原价：现价÷折扣。"},
+    {s:"数学",t:"速率与比例",b:"速率＝距离÷时间；时间＝距离÷速率。比例 a:b = c:d ⇒ ad = bc。单位换算：1 km = 1000 m，1 小时 = 60 分。"},
+    {s:"数学",t:"统计与机率",b:"平均数＝总和÷个数；中位数＝排序后正中间（偶数个取中间两数平均）；众数＝出现最多。机率＝符合条件数÷全部可能数。"},
+    {s:"历史",t:"台湾史时间轴",b:"1624 荷兰据台南 → 1662 郑成功驱逐荷兰 → 1683 清朝纳入版图 → 1885 建省（刘铭传）→ 1895 马关条约割日 → 1945 战后由中华民国接收。"},
+    {s:"历史",t:"中国朝代口诀",b:"夏商周秦汉，三国两晋南北朝，隋唐五代宋元明清。考试常考：秦统一、汉丝路、隋科举、唐盛世、元行省、明郑和、清自强运动。"},
+    {s:"历史",t:"世界史大事",b:"文艺复兴（14C 意大利）→ 地理大发现（15–16C）→ 工业革命（18C 英国）→ 美国独立 1776 → 法国大革命 1789 → 一战 1914–1918 → 二战 1939–1945 → 冷战（美苏）。"},
+    {s:"历史",t:"史料题技巧",b:"先看时间、地点、人物三要素；注意「第一手史料」（当时的人写的）与「第二手」（后人整理）的差别；选项里年代明显不符的直接删。"},
+    {s:"地理",t:"台湾地形",b:"中央山脉纵贯南北（玉山 3952m 最高）；西部嘉南平原最大；东部花东纵谷在中央山脉与海岸山脉之间；北部台北盆地；离岛澎湖、金门、马祖。"},
+    {s:"地理",t:"台湾气候",b:"北回归线通过嘉义、花莲；南部热带、北部副热带季风；夏秋台风多；东北部冬季多雨（迎东北季风）；西南部夏雨冬干。"},
+    {s:"地理",t:"中国地理分区",b:"秦岭—淮河为南北分界；北方旱作小麦、南方水田稻米；青藏高原高寒、人口少；西北干旱；东部沿海人口稠密。"},
+    {s:"地理",t:"世界地理要点",b:"太平洋最大、大西洋第二；俄罗斯面积最大；印尼是最大群岛国；亚马孙雨林在巴西；非洲撒哈拉最大沙漠；欧洲多温带海洋性气候。"},
+    {s:"地理",t:"地图判读",b:"比例尺 1:50000 → 图上 1 cm 代表 0.5 km；等高线密集＝坡陡、稀疏＝坡缓；指向北的箭头是方位基准；图例先看再答题。"},
+    {s:"通用",t:"考场策略",b:"先做会的，卡住超过 1 分钟就跳过；选择题不会也要猜，不要留空；国文英文先看题目再读文章；数学把会做的分数全部拿到手。"},
+    {s:"通用",t:"每天 25 分钟怎么用",b:"10 分钟做题 → 5 分钟对答案看解析 → 5 分钟把错的抄成一句话 → 5 分钟翻复习卡。宁可每天 25 分钟，也不要一周补 5 小时。"}
+  ];
+
+  /* ================= 状态 ================= */
+  var S = {
+    examDate: "2027-05-15",
+    done: {}, wrong: {}, daily: {}, cards: {}, tasks: {}, tab: "today"
+  };
+  var byId = {};
+  Q.forEach(function(q, i){ byId[i] = q; q.id = i; });
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== "object") return;
+      S.examDate = o.examDate || S.examDate;
+      S.done = o.done || {}; S.wrong = o.wrong || {}; S.daily = o.daily || {};
+      S.cards = o.cards || {}; S.tasks = o.tasks || {}; S.tab = o.tab || "today";
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+  }
+
+  function pad(n){ return n < 10 ? "0" + n : "" + n; }
+  function dateKey(d){
+    d = d || new Date();
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function lcg(seed){
+    var s = seed >>> 0;
+    return function(){ s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  }
+  function shuffleWith(arr, rnd){
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(rnd() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /* ================= 头部 ================= */
+  var barEl = document.getElementById("bar");
+  var progEl = document.getElementById("prog");
+  var cdEl = document.getElementById("cd");
+
+  function answeredCount(){
+    var n = 0;
+    for (var k in S.done) if (S.done.hasOwnProperty(k)) n++;
+    return n;
+  }
+  function accuracy(){
+    var n = 0, r = 0;
+    for (var k in S.done){
+      if (!S.done.hasOwnProperty(k)) continue;
+      n += S.done[k].t || 0; r += S.done[k].r || 0;
+    }
+    return n ? Math.round(r / n * 100) : null;
+  }
+  function renderHeader(){
+    var n = answeredCount();
+    barEl.style.width = (n / Q.length * 100) + "%";
+    progEl.innerHTML = "已答 <b>" + n + "</b> / " + Q.length;
+    var left = daysLeft();
+    cdEl.innerHTML = left === null ? "未设考试日" : (left > 0 ? "距考试 <b>" + left + "</b> 天" : "<b>考试已过</b>");
+  }
+  function daysLeft(){
+    if (!S.examDate) return null;
+    var p = S.examDate.split("-");
+    if (p.length !== 3) return null;
+    var exam = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    var now = new Date();
+    var t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((exam - t0) / 86400000);
+  }
+
+  /* ================= 今日 ================= */
+  var taskListEl = document.getElementById("taskList");
+
+  function dailyIds(){
+    var key = dateKey();
+    if (S.daily[key] && S.daily[key].ids && S.daily[key].ids.length) return S.daily[key].ids;
+    var rnd = lcg(parseInt(key.replace(/-/g, ""), 10) || 1);
+    var need = [["国文",3],["英文",3],["数学",2],["历史",1],["地理",1]];
+    var ids = [];
+    need.forEach(function(pair){
+      var sub = pair[0], num = pair[1];
+      var fresh = [], all = [];
+      for (var i = 0; i < Q.length; i++){
+        if (Q[i].s !== sub) continue;
+        all.push(i);
+        if (!S.done[i]) fresh.push(i);
+      }
+      var pool = shuffleWith(fresh.length >= num ? fresh : all, rnd);
+      ids = ids.concat(pool.slice(0, num));
+    });
+    S.daily[key] = { ids: ids, n: 0, r: 0, done: false };
+    save();
+    return ids;
+  }
+
+  function todayStat(){
+    var key = dateKey();
+    var d = S.daily[key];
+    return d || { n: 0, r: 0, done: false };
+  }
+
+  function renderToday(){
+    var st = todayStat();
+    document.getElementById("kToday").innerHTML = (st.n || 0) + " <small>题</small>";
+    document.getElementById("kTodayR").innerHTML = st.n ? Math.round((st.r || 0) / st.n * 100) + "%" : "—";
+    var acc = accuracy();
+    document.getElementById("kAll").innerHTML = acc === null ? "—" : acc + "%";
+
+    var key = dateKey();
+    var t = S.tasks[key] || {};
+    var cardsSeen = 0;
+    for (var c in S.cards) if (S.cards.hasOwnProperty(c)) cardsSeen++;
+    var rest = CARDS.length - cardsSeen;
+
+    var html = "";
+    html += '<div class="task' + (t.quiz ? " done" : "") + '"><span class="st">✓</span><span><span class="t1">每日练习 10 题</span><span class="t2">' +
+            (st.done ? "已完成，答对 " + (st.r || 0) + " / " + (st.n || 0) : "还没开始，点下面按钮") + '</span></span></div>';
+    html += '<div class="task' + (t.cards ? " done" : "") + '"><span class="st">✓</span><span><span class="t1">复习卡 5 张</span><span class="t2">' +
+            (rest > 0 ? "还有 " + rest + " 张没看过" : "全部看完了，回头翻重点") + '</span></span></div>';
+    html += '<div class="task' + (t.wrong ? " done" : "") + '"><span class="st">✓</span><span><span class="t1">错题重做</span><span class="t2">' +
+            (wrongIds().length ? "错题本有 " + wrongIds().length + " 题" : "目前没有错题") + '</span></span></div>';
+    taskListEl.innerHTML = html;
+
+    document.getElementById("btnDaily").textContent = st.done ? "再做一组（换新的 10 题）" : "开始今日练习（10 题）";
+    var dt = document.getElementById("examDate");
+    if (dt) dt.value = S.examDate;
+    var el = document.getElementById("examLeft");
+    var left = daysLeft();
+    el.textContent = left === null ? "" : (left > 0 ? "还有 " + left + " 天" : "日期已过");
+  }
+
+  function startDaily(){
+    var key = dateKey();
+    var st = S.daily[key];
+    if (st && st.done){
+      var unseen = [], anyId = [];
+      for (var i = 0; i < Q.length; i++){
+        anyId.push(i);
+        if (!S.done[i]) unseen.push(i);
+      }
+      var pool = unseen.length >= 10 ? unseen : anyId;
+      var skip = st.ids || [];
+      var filtered = [];
+      for (var j = 0; j < pool.length; j++) if (skip.indexOf(pool[j]) < 0) filtered.push(pool[j]);
+      if (filtered.length >= 10) pool = filtered;
+      var rnd = lcg((parseInt(key.replace(/-/g, ""), 10) || 1) + (st.n || 0) + 13);
+      S.daily[key] = { ids: shuffleWith(pool, rnd).slice(0, 10), n: 0, r: 0, done: false };
+      save();
+    }
+    startQuiz(dailyIds(), "今日练习");
+  }
+
+  /* ================= 出题引擎 ================= */
+  var quizBox = document.getElementById("quizBox");
+  var quiz = null;
+
+  function makeItem(id){
+    var q = byId[id];
+    var order = shuffleWith([0,1,2,3], Math.random);
+    return {
+      id: id, s: q.s, k: q.k, q: q.q, e: q.e,
+      opts: order.map(function(i){ return q.o[i]; }),
+      a: order.indexOf(0)
+    };
+  }
+
+  function startQuiz(ids, title, retryFromWrong){
+    var list = ids.slice();
+    if (!retryFromWrong){
+      list = list.map(function(id){ return id; });
+    }
+    quiz = {
+      list: list, i: 0, right: 0, wrong: [], title: title || "练习",
+      picked: null, answered: false
+    };
+    switchTab("practice");
+    renderQuiz();
+  }
+
+  function renderQuiz(){
+    if (!quiz){ renderQuizHome(); return; }
+    if (quiz.i >= quiz.list.length){ renderResult(); return; }
+    var it = makeItem(quiz.list[quiz.i]);
+    quiz.cur = it;
+    var html = "";
+    html += '<div class="card">';
+    html += '<div class="quizMeta"><span>' + esc(quiz.title) + ' · ' + esc(it.s) + ' · ' + esc(it.k) + '</span><span>第 ' + (quiz.i + 1) + ' / ' + quiz.list.length + ' 题</span></div>';
+    html += '<div class="quizQ">' + esc(it.q) + '</div>';
+    html += '<div class="opts">';
+    for (var k = 0; k < it.opts.length; k++){
+      var cls = "opt";
+      if (quiz.answered){
+        if (k === it.a) cls += " ok";
+        else if (k === quiz.picked) cls += " bad";
+      }
+      html += '<button type="button" class="' + cls + '" data-opt="' + k + '"' + (quiz.answered ? " disabled" : "") + '>' +
+              "ABCD".charAt(k) + ". " + esc(it.opts[k]) + '</button>';
+    }
+    html += '</div>';
+    if (quiz.answered){
+      html += '<div class="fb ' + (quiz.picked === it.a ? "good" : "bad2") + '">' +
+              (quiz.picked === it.a ? "✓ 答对了" : "✗ 正确答案是 " + "ABCD".charAt(it.a)) +
+              '<span class="e">' + esc(it.e) + '</span></div>';
+      html += '<div class="btnRow" style="margin-top:12px"><button type="button" class="btn p" id="btnNext">' +
+              (quiz.i === quiz.list.length - 1 ? "看成绩" : "下一题") + '</button>' +
+              '<button type="button" class="btn g" id="btnQuit">先不做了</button></div>';
+    } else {
+      html += '<div class="btnRow" style="margin-top:12px"><button type="button" class="btn g" id="btnQuit">先不做了</button></div>';
+    }
+    html += '</div>';
+    quizBox.innerHTML = html;
+
+    var ops = quizBox.querySelectorAll("[data-opt]");
+    for (var i = 0; i < ops.length; i++){
+      ops[i].addEventListener("click", function(){
+        if (quiz.answered) return;
+        var k = Number(this.getAttribute("data-opt"));
+        answer(k);
+      });
+    }
+    var bn = document.getElementById("btnNext");
+    if (bn) bn.addEventListener("click", function(){
+      quiz.i++; quiz.answered = false; quiz.picked = null; renderQuiz();
+      try{ window.scrollTo(0, 0); }catch(e){}
+    });
+    var bq = document.getElementById("btnQuit");
+    if (bq) bq.addEventListener("click", function(){ quiz = null; renderQuizHome(); });
+  }
+
+  function answer(k){
+    var it = quiz.cur;
+    quiz.picked = k;
+    quiz.answered = true;
+    var id = it.id;
+    var ok = (k === it.a);
+
+    if (ok){ quiz.right++; }
+    else { quiz.wrong.push(id); S.wrong[id] = (S.wrong[id] || 0) + 1; }
+    if (ok && S.wrong[id]) delete S.wrong[id];
+
+    var rec = S.done[id] || { t: 0, r: 0 };
+    rec.t++; if (ok) rec.r++;
+    rec.last = dateKey();
+    S.done[id] = rec;
+
+    var dk = dateKey();
+    if (!S.daily[dk]) S.daily[dk] = { ids: [], n: 0, r: 0, done: false };
+    S.daily[dk].n = (S.daily[dk].n || 0) + 1;
+    if (ok) S.daily[dk].r = (S.daily[dk].r || 0) + 1;
+    if (!S.tasks[dk]) S.tasks[dk] = {};
+    if (!S.tasks[dk].quiz) S.tasks[dk].quiz = true;
+
+    save();
+    renderHeader();
+    renderToday();
+    renderQuiz();
+  }
+
+  function renderResult(){
+    var total = quiz.list.length, right = quiz.right;
+    var pct = total ? Math.round(right / total * 100) : 0;
+    var say = pct >= 80 ? "很好，这个难度稳了，可以练下一科" : (pct >= 60 ? "基本可以，把错题弄懂再走" : "先别提速，把解析看懂最重要");
+    var dk = dateKey();
+    if (!S.daily[dk]) S.daily[dk] = { ids: [], n: 0, r: 0, done: false };
+    S.daily[dk].done = true;
+    save();
+    renderToday();
+
+    var html = '<div class="card">';
+    html += '<div class="score">' + right + " / " + total + '<small>正确率 ' + pct + '%</small></div>';
+    html += '<div style="font-size:13px;color:var(--muted);margin-top:4px">' + say + '</div>';
+    if (quiz.wrong.length){
+      html += '<ul class="wlist">';
+      quiz.wrong.forEach(function(id){
+        var q = byId[id];
+        html += '<li><b>' + esc(q.s) + '·' + esc(q.k) + '</b>：' + esc(q.q.length > 30 ? q.q.slice(0, 30) + "…" : q.q) +
+                ' → ' + esc(q.o[0]) + '</li>';
+      });
+      html += '</ul>';
+      html += '<div style="font-size:12px;color:var(--muted);margin-top:8px">错的题已经收进「错题本」，去那里重做，做对才会消失。</div>';
+    } else {
+      html += '<div style="font-size:12px;color:var(--muted);margin-top:8px">全对。要不要换一科练？</div>';
+    }
+    html += '<div class="btnRow" style="margin-top:12px">';
+    if (quiz.wrong.length) html += '<button type="button" class="btn p" id="btnRedo">重做这 ' + quiz.wrong.length + ' 题</button>';
+    html += '<button type="button" class="btn" id="btnAgain">再来 10 题</button>';
+    html += '<button type="button" class="btn g" id="btnBack2">回题库</button></div></div>';
+    quizBox.innerHTML = html;
+
+    var br = document.getElementById("btnRedo");
+    if (br) br.addEventListener("click", function(){ startQuiz(quiz.wrong.slice(), "错题重做"); });
+    var ba = document.getElementById("btnAgain");
+    if (ba) ba.addEventListener("click", function(){
+      var rnd = Math.random;
+      var all = [];
+      for (var i = 0; i < Q.length; i++) all.push(i);
+      startQuiz(shuffleWith(all, rnd).slice(0, 10), "随机练习");
+    });
+    var b2 = document.getElementById("btnBack2");
+    if (b2) b2.addEventListener("click", function(){ quiz = null; renderQuizHome(); });
+    try{ window.scrollTo(0, 0); }catch(e){}
+  }
+
+  function renderQuizHome(){
+    var counts = {}, subs = ["国文","英文","数学","历史","地理"], parts = [];
+    for (var i = 0; i < Q.length; i++) counts[Q[i].s] = (counts[Q[i].s] || 0) + 1;
+    for (var p = 0; p < subs.length; p++) parts.push(subs[p] + " " + (counts[subs[p]] || 0));
+
+    var html = '<h2>按科目练</h2><div class="subjGrid" id="subjGrid"></div>';
+    html += '<h2>混合练习</h2><div class="btnRow">' +
+            '<button type="button" class="btn p" data-mix="10">随机 10 题</button>' +
+            '<button type="button" class="btn" data-mix="20">随机 20 题</button>' +
+            '<button type="button" class="btn" data-mix="all">全部 ' + Q.length + ' 题</button></div>';
+    html += '<div class="foot">题库 ' + Q.length + ' 题：' + parts.join("、") + '。每次出题选项顺序都会打乱。</div>';
+    quizBox.innerHTML = html;
+
+    var grid = document.getElementById("subjGrid");
+    var gh = "";
+    subs.forEach(function(s){
+      gh += '<button type="button" class="sj" data-sub="' + s + '"><span class="n">' + s + '</span><span class="c">' + (counts[s] || 0) + ' 题</span></button>';
+    });
+    grid.innerHTML = gh;
+
+    var sjs = quizBox.querySelectorAll("[data-sub]");
+    for (var j = 0; j < sjs.length; j++){
+      sjs[j].addEventListener("click", function(){
+        var sub = this.getAttribute("data-sub");
+        var ids = [];
+        for (var k = 0; k < Q.length; k++) if (Q[k].s === sub) ids.push(k);
+        startQuiz(shuffleWith(ids, Math.random), sub);
+      });
+    }
+    var mix = quizBox.querySelectorAll("[data-mix]");
+    for (var m = 0; m < mix.length; m++){
+      mix[m].addEventListener("click", function(){
+        var v = this.getAttribute("data-mix");
+        var all = [];
+        for (var k = 0; k < Q.length; k++) all.push(k);
+        var n = v === "all" ? all.length : Number(v);
+        startQuiz(shuffleWith(all, Math.random).slice(0, n), "混合练习");
+      });
+    }
+  }
+
+  /* ================= 复习卡 ================= */
+  function renderCards(){
+    var html = "";
+    var groups = {};
+    CARDS.forEach(function(c, i){ (groups[c.s] = groups[c.s] || []).push(i); });
+    ["国文","英文","数学","历史","地理","通用"].forEach(function(s){
+      if (!groups[s]) return;
+      html += '<h2>' + s + '</h2>';
+      groups[s].forEach(function(i){
+        var c = CARDS[i];
+        var seen = !!S.cards[i];
+        html += '<details class="acc" data-card="' + i + '"><summary>' + esc(c.t) +
+                '<span class="s">' + (seen ? "已看" : "没看过") + '</span></summary>' +
+                '<div class="bd">' + esc(c.b) + '</div></details>';
+      });
+    });
+    document.getElementById("cardList").innerHTML = html;
+    var accs = document.querySelectorAll("[data-card]");
+    for (var i = 0; i < accs.length; i++){
+      accs[i].addEventListener("toggle", function(){
+        if (!this.open) return;
+        var id = this.getAttribute("data-card");
+        if (S.cards[id]) return;
+        S.cards[id] = true;
+        var sp = this.querySelector(".s");
+        if (sp) sp.textContent = "已看";
+        var dk = dateKey();
+        if (!S.tasks[dk]) S.tasks[dk] = {};
+        S.tasks[dk].cards = true;
+        save(); renderToday();
+      });
+    }
+  }
+
+  /* ================= 错题本 ================= */
+  function wrongIds(){
+    var a = [];
+    for (var k in S.wrong) if (S.wrong.hasOwnProperty(k)) a.push(Number(k));
+    return a;
+  }
+  function renderWrong(){
+    var ids = wrongIds();
+    var list = document.getElementById("wrongList");
+    var btns = document.getElementById("wrongBtns");
+    if (!ids.length){
+      list.innerHTML = '<div class="empty">还没有错题。做错的题会自动出现在这里。</div>';
+      btns.innerHTML = "";
+      return;
+    }
+    var html = "";
+    ids.forEach(function(id){
+      var q = byId[id];
+      html += '<div class="wcard"><div class="h">' + esc(q.s) + ' · ' + esc(q.k) + ' · 错 ' + S.wrong[id] + ' 次</div>' +
+              '<div class="q">' + esc(q.q) + '</div>' +
+              '<div class="a">正确答案：' + esc(q.o[0]) + '</div>' +
+              '<div class="e">' + esc(q.e) + '</div>' +
+              '<div class="btnRow" style="margin-top:8px"><button type="button" class="btn g" data-rm="' + id + '">学会了，移除</button></div></div>';
+    });
+    list.innerHTML = html;
+    btns.innerHTML = '<button type="button" class="btn p" id="btnWrongQuiz">重做全部错题（' + ids.length + '）</button>';
+
+    var rms = list.querySelectorAll("[data-rm]");
+    for (var i = 0; i < rms.length; i++){
+      rms[i].addEventListener("click", function(){
+        var id = Number(this.getAttribute("data-rm"));
+        delete S.wrong[id];
+        save(); renderWrong(); renderToday(); renderHeader();
+      });
+    }
+    document.getElementById("btnWrongQuiz").addEventListener("click", function(){
+      startQuiz(wrongIds(), "错题重做");
+    });
+  }
+
+  /* ================= 计划 ================= */
+  function renderPlan(){
+    var left = daysLeft();
+    var weeks = [
+      {t:"第 1 週：摸清底细", d:"每天 10 题（今日练习）。重点：国文字形字音、英文时态、数学四则与一元一次方程。"},
+      {t:"第 2 週：单字与公式", d:"英文单字每天 20 个；数学背公式（面积、圆、指数、百分）；历史台湾史时间轴默写一次。"},
+      {t:"第 3 週：成语与语法", d:"国文成语 20 组 + 文言虚词；英文关系子句、被动、比较级各做 10 题。"},
+      {t:"第 4 週：史地背诵", d:"中国朝代顺序 + 世界史大事年表；台湾地形与气候；中国地理分区。"},
+      {t:"第 5 週：限时训练", d:"每天一组 20 题计时 25 分钟，练速度；错题当天回炉。"},
+      {t:"第 6 週：全科混合", d:"随机 20 题/天，做完立刻看解析；错题本清到 5 题以内。"},
+      {t:"第 7 週：补漏洞", d:"只看错题本 + 复习卡，不再做新题；把反复错的抄成一页纸。"},
+      {t:"考前 3 天", d:"轻量：每天 10 题保持手感；确认准考证、考场、交通；早睡。"}
+    ];
+    var html = "";
+    if (left !== null && left < 56){
+      html += '<div class="card" style="font-size:13px">距离考试还有 <b>' + Math.max(0, left) + '</b> 天，周计划压缩执行：<b>每天至少 10 题 + 5 张复习卡</b>，别贪多。</div>';
+    }
+    weeks.forEach(function(w, i){
+      html += '<details class="acc"><summary>' + esc(w.t) + '<span class="s">' + (i < 8 ? "第 " + (i + 1) + " 段" : "") + '</span></summary>' +
+              '<div class="bd">' + esc(w.d) + '</div></details>';
+    });
+    document.getElementById("planList").innerHTML = html;
+  }
+
+  /* ================= 计时器 ================= */
+  var timer = { total: 25 * 60, remain: 25 * 60, on: false, id: null, end: 0 };
+  var clockEl = document.getElementById("clock");
+  var clockS = document.getElementById("clockS");
+  var tbar = document.getElementById("tbar");
+
+  function fmt(s){ s = Math.max(0, s); return pad(Math.floor(s / 60)) + ":" + pad(s % 60); }
+  function renderTimer(){
+    clockEl.childNodes[0].nodeValue = fmt(timer.remain);
+    clockS.textContent = timer.on ? "计时中" : "专注";
+    tbar.style.width = (1 - timer.remain / timer.total) * 100 + "%";
+  }
+  function beep(){
+    try{
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return;
+      var ac = new C(); var t = ac.currentTime;
+      [0, .35, .7].forEach(function(off, i){
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.frequency.value = 880 - i * 60;
+        g.gain.setValueAtTime(0.0001, t + off);
+        g.gain.exponentialRampToValueAtTime(0.2, t + off + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + off + 0.3);
+        o.connect(g); g.connect(ac.destination);
+        o.start(t + off); o.stop(t + off + 0.32);
+      });
+    }catch(e){}
+  }
+  function tick(){
+    var left = Math.round((timer.end - Date.now()) / 1000);
+    if (left <= 0){
+      clearInterval(timer.id); timer.id = null; timer.on = false; timer.remain = 0;
+      renderTimer(); beep(); toast("25 分钟到，起来动 5 分钟");
+      return;
+    }
+    timer.remain = left; renderTimer();
+  }
+  function startTimer(){
+    if (timer.on) return;
+    if (timer.remain <= 0) timer.remain = timer.total;
+    timer.on = true; timer.end = Date.now() + timer.remain * 1000;
+    timer.id = setInterval(tick, 250);
+    renderTimer();
+  }
+  function pauseTimer(){
+    if (!timer.on) return;
+    timer.remain = Math.max(0, Math.round((timer.end - Date.now()) / 1000));
+    clearInterval(timer.id); timer.id = null; timer.on = false;
+    renderTimer();
+  }
+
+  /* ================= 通用 ================= */
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.className = "toast on";
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.className = "toast"; }, 2200);
+  }
+
+  var tabBtns = document.querySelectorAll("[data-tab]");
+  function switchTab(name){
+    S.tab = name; save();
+    for (var i = 0; i < tabBtns.length; i++){
+      tabBtns[i].setAttribute("aria-selected", tabBtns[i].getAttribute("data-tab") === name ? "true" : "false");
+    }
+    var secs = document.querySelectorAll("section.tab");
+    for (var j = 0; j < secs.length; j++){
+      secs[j].className = "tab" + (secs[j].id === "tab-" + name ? " on" : "");
+    }
+    if (name === "cards") renderCards();
+    if (name === "wrong") renderWrong();
+    if (name === "plan") renderPlan();
+    if (name === "today") renderToday();
+    window.scrollTo(0, 0);
+  }
+
+  /* ================= 绑定 ================= */
+  for (var i = 0; i < tabBtns.length; i++){
+    tabBtns[i].addEventListener("click", function(){ switchTab(this.getAttribute("data-tab")); });
+  }
+  document.getElementById("btnDaily").addEventListener("click", startDaily);
+  document.getElementById("tStart").addEventListener("click", startTimer);
+  document.getElementById("tPause").addEventListener("click", pauseTimer);
+  document.getElementById("tReset").addEventListener("click", function(){
+    pauseTimer(); timer.remain = timer.total; renderTimer();
+  });
+  document.getElementById("examDate").addEventListener("change", function(){
+    S.examDate = this.value || S.examDate;
+    save(); renderHeader(); renderToday();
+  });
+  document.getElementById("btnResetAll").addEventListener("click", function(){
+    if (!confirm("确定清空所有进度（答题记录、错题本、已看复习卡）？清空后不能恢复。")) return;
+    var keep = S.examDate;
+    S = { examDate: keep, done: {}, wrong: {}, daily: {}, cards: {}, tasks: {}, tab: "today" };
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    save();
+    renderToday(); renderHeader(); renderQuizHome(); renderCards(); renderWrong(); renderPlan();
+    toast("已清空");
+  });
+
+  /* ================= 初始化 ================= */
+  load();
+  renderQuizHome();
+  renderToday();
+  renderHeader();
+  renderTimer();
+  switchTab(S.tab || "today");
+  renderWarning();
+  function renderWarning(){
+    try{
+      localStorage.setItem(KEY + "_t", "1"); localStorage.removeItem(KEY + "_t");
+    }catch(e){
+      toast("这个浏览器關閉了本地储存，进度无法保存");
+    }
+  }
+})();
+</script>
+</body>
+</html>
