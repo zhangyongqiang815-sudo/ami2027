@@ -1,0 +1,155 @@
+词句录音库（含旧版归档）。第 11 版中“你好”“你好吗”“妈妈”等已改用 EOI_CH1 教学录音。以 sounds/manifest.json 中 eo 前缀对应的来源与授权为准。
+
+缅甸中文学院 · 连读词语录音 / Spoken Mandarin word recordings
+
+Audio-CMN (CCBYSA-4.0, 2015), Yue Tan, Nicolas Vion, Hugo Pierre Lopez.
+https://github.com/hugolpz/audio-cmn
+https://creativecommons.org/licenses/by-sa/4.0/
+Original Shtooka/SWAC recordings by Yue Tan. The 64k/hsk MP3 files were renamed, with no changes to the audio.
+The following local filename, Chinese word and source URL identify each recording.
+
+w001.mp3	再见	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%86%8D%E8%A7%81.mp3
+w002.mp3	谢谢	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E8%B0%A2%E8%B0%A2.mp3
+w003.mp3	对不起	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%AF%B9%E4%B8%8D%E8%B5%B7.mp3
+w004.mp3	没关系	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E6%B2%A1%E5%85%B3%E7%B3%BB.mp3
+w005.mp3	多少	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%A4%9A%E5%B0%91.mp3
+w006.mp3	名字	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%90%8D%E5%AD%97.mp3
+w007.mp3	高兴	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E9%AB%98%E5%85%B4.mp3
+w008.mp3	认识	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E8%AE%A4%E8%AF%86.mp3
+w009.mp3	老师	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E8%80%81%E5%B8%88.mp3
+w010.mp3	学生	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%AD%A6%E7%94%9F.mp3
+w011.mp3	爸爸	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E7%88%B8%E7%88%B8.mp3
+w012.mp3	妈妈	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%A6%88%E5%A6%88.mp3
+w013.mp3	哥哥	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%93%A5%E5%93%A5.mp3
+w014.mp3	姐姐	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%A7%90%E5%A7%90.mp3
+w015.mp3	弟弟	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%BC%9F%E5%BC%9F.mp3
+w016.mp3	妹妹	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%A6%B9%E5%A6%B9.mp3
+w017.mp3	没有	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E6%B2%A1%E6%9C%89.mp3
+w018.mp3	米饭	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E7%B1%B3%E9%A5%AD.mp3
+w019.mp3	咖啡	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%92%96%E5%95%A1.mp3
+w020.mp3	好吃	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%A5%BD%E5%90%83.mp3
+w021.mp3	上课	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E4%B8%8A%E8%AF%BE.mp3
+w022.mp3	下课	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E4%B8%8B%E8%AF%BE.mp3
+w023.mp3	现在	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E7%8E%B0%E5%9C%A8.mp3
+w024.mp3	中午	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E4%B8%AD%E5%8D%88.mp3
+w025.mp3	下午	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E4%B8%8B%E5%8D%88.mp3
+w026.mp3	晚上	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E6%99%9A%E4%B8%8A.mp3
+w027.mp3	起床	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E8%B5%B7%E5%BA%8A.mp3
+w028.mp3	睡觉	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E7%9D%A1%E8%A7%89.mp3
+w029.mp3	今天	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E4%BB%8A%E5%A4%A9.mp3
+w030.mp3	学校	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%AD%A6%E6%A0%A1.mp3
+w031.mp3	车站	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E8%BD%A6%E7%AB%99.mp3
+w032.mp3	左边	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%B7%A6%E8%BE%B9.mp3
+w033.mp3	右边	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%8F%B3%E8%BE%B9.mp3
+w034.mp3	前面	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%89%8D%E9%9D%A2.mp3
+w035.mp3	一共	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E4%B8%80%E5%85%B1.mp3
+w036.mp3	便宜	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E4%BE%BF%E5%AE%9C.mp3
+w037.mp3	请问	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E8%AF%B7%E9%97%AE.mp3
+w038.mp3	帮忙	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%B8%AE%E5%BF%99.mp3
+w039.mp3	可以	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%8F%AF%E4%BB%A5.mp3
+w040.mp3	意思	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E6%84%8F%E6%80%9D.mp3
+w041.mp3	明白	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E6%98%8E%E7%99%BD.mp3
+w042.mp3	来自	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E6%9D%A5%E8%87%AA.mp3
+w043.mp3	大学	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%A4%A7%E5%AD%A6.mp3
+w044.mp3	留学	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E7%95%99%E5%AD%A6.mp3
+w045.mp3	中文	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E4%B8%AD%E6%96%87.mp3
+w046.mp3	学习	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%AD%A6%E4%B9%A0.mp3
+w047.mp3	喜欢	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%96%9C%E6%AC%A2.mp3
+w048.mp3	数学	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E6%95%B0%E5%AD%A6.mp3
+w049.mp3	明年	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E6%98%8E%E5%B9%B4.mp3
+w050.mp3	计划	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E8%AE%A1%E5%88%92.mp3
+w051.mp3	专业	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E4%B8%93%E4%B8%9A.mp3
+w052.mp3	晴天	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E6%99%B4%E5%A4%A9.mp3
+w053.mp3	明天	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E6%98%8E%E5%A4%A9.mp3
+w054.mp3	周末	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%91%A8%E6%9C%AB.mp3
+w055.mp3	见面	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E8%A7%81%E9%9D%A2.mp3
+w056.mp3	图书馆	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%9B%BE%E4%B9%A6%E9%A6%86.mp3
+w057.mp3	一点儿	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E4%B8%80%E7%82%B9%E5%84%BF.mp3
+w058.mp3	钥匙	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E9%92%A5%E5%8C%99.mp3
+w059.mp3	桌子	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E6%A1%8C%E5%AD%90.mp3
+w060.mp3	旁边	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E6%97%81%E8%BE%B9.mp3
+w061.mp3	里面	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E9%87%8C%E9%9D%A2.mp3
+w062.mp3	游泳	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E6%B8%B8%E6%B3%B3.mp3
+w063.mp3	跳舞	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E8%B7%B3%E8%88%9E.mp3
+w064.mp3	跑步	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E8%B7%91%E6%AD%A5.mp3
+w065.mp3	正在	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E6%AD%A3%E5%9C%A8.mp3
+w066.mp3	旅行	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E6%97%85%E8%A1%8C.mp3
+w067.mp3	飞机	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E9%A3%9E%E6%9C%BA.mp3
+w068.mp3	机场	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E6%9C%BA%E5%9C%BA.mp3
+w069.mp3	已经	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%B7%B2%E7%BB%8F.mp3
+w070.mp3	作业	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E4%BD%9C%E4%B8%9A.mp3
+w071.mp3	复习	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%A4%8D%E4%B9%A0.mp3
+w072.mp3	报到	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E6%8A%A5%E5%88%B0.mp3
+w073.mp3	护照	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E6%8A%A4%E7%85%A7.mp3
+w074.mp3	填写	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%A1%AB%E5%86%99.mp3
+w075.mp3	宿舍	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%AE%BF%E8%88%8D.mp3
+w076.mp3	食堂	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E9%A3%9F%E5%A0%82.mp3
+w077.mp3	辣椒	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E8%BE%A3%E6%A4%92.mp3
+w078.mp3	请假	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E8%AF%B7%E5%81%87.mp3
+w079.mp3	因为	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%9B%A0%E4%B8%BA.mp3
+w080.mp3	所以	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E6%89%80%E4%BB%A5.mp3
+w081.mp3	发烧	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%8F%91%E7%83%A7.mp3
+w082.mp3	一起	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E4%B8%80%E8%B5%B7.mp3
+w083.mp3	如果	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%A6%82%E6%9E%9C.mp3
+w084.mp3	邮局	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E9%82%AE%E5%B1%80.mp3
+w085.mp3	包裹	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%8C%85%E8%A3%B9.mp3
+w086.mp3	地址	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%9C%B0%E5%9D%80.mp3
+w087.mp3	地铁	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%9C%B0%E9%93%81.mp3
+w088.mp3	出口	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%87%BA%E5%8F%A3.mp3
+w089.mp3	电脑	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E7%94%B5%E8%84%91.mp3
+w090.mp3	分钟	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%88%86%E9%92%9F.mp3
+w091.mp3	坚持	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%9D%9A%E6%8C%81.mp3
+w092.mp3	考试	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E8%80%83%E8%AF%95.mp3
+w093.mp3	紧张	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E7%B4%A7%E5%BC%A0.mp3
+w094.mp3	虽然	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E8%99%BD%E7%84%B6.mp3
+w095.mp3	小组	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%B0%8F%E7%BB%84.mp3
+w096.mp3	负责	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E8%B4%9F%E8%B4%A3.mp3
+w097.mp3	资料	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E8%B5%84%E6%96%99.mp3
+w098.mp3	报告	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E6%8A%A5%E5%91%8A.mp3
+w099.mp3	以前	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E4%BB%A5%E5%89%8D.mp3
+w100.mp3	进步	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E8%BF%9B%E6%AD%A5.mp3
+
+Lingua Libre · Luilui6666, Mandarin (cmn). Source files on Wikimedia Commons.
+Original WAV recordings and their MP3 conversions are provided under CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+Each file remains a single uncut utterance. Converted to mono MP3 at 96 kbps and adjusted volume as listed below.
+
+nihao.mp3	你好	+9.5 dB	https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E4%BD%A0%E5%A5%BD.wav
+w101.mp3	不客气	+3.5 dB	https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E4%B8%8D%E5%AE%A2%E6%B0%94.wav
+w103.mp3	中国	+5 dB	https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E4%B8%AD%E5%9B%BD.wav
+w130.mp3	等一下	+4.5 dB	https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E7%AD%89%E4%B8%80%E4%B8%8B.wav
+
+
+Wikimedia Commons · 真人普通话词句录音 2026-12-17
+录音按各自列明的许可发布。完整原音单声道转码为 128 kbps MP3，仅调整整体音量。保留原始音高、时长、停顿，无剪接。
+Whole recordings converted to 128 kbps mono MP3 with constant gain. Each adapted file is available under the licence stated for its original.
+w301.mp3	你好吗	Wyang	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Zh-cmn-%E4%BD%A0%E5%A5%BD%E5%97%8E.opus	5 dB
+w302.mp3	打电话	CanonNi · Lingua Libre	CC0 1.0	https://creativecommons.org/publicdomain/zero/1.0/	https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E6%89%93%E7%94%B5%E8%AF%9D.wav	-1.2 dB
+
+
+
+
+Audio-CMN (CC BY-SA 4.0, 2015), Yue Tan, Nicolas Vion, Hugo Pierre Lopez.
+https://github.com/hugolpz/audio-cmn
+https://creativecommons.org/licenses/by-sa/4.0/
+Shtooka/SWAC 汉语词语录音 · Yue Tan · 仅重命名，未改音频内容。
+w310.mp3	教室	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E6%95%99%E5%AE%A4.mp3
+w311.mp3	第	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E7%AC%AC.mp3
+w312.mp3	鸡蛋	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E9%B8%A1%E8%9B%8B.mp3
+w313.mp3	面	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E9%9D%A2.mp3
+w314.mp3	路口	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E8%B7%AF%E5%8F%A3.mp3
+w315.mp3	一直	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E4%B8%80%E7%9B%B4.mp3
+w316.mp3	走	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E8%B5%B0.mp3
+w317.mp3	我们	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E6%88%91%E4%BB%AC.mp3
+w318.mp3	见	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E8%A7%81.mp3
+w319.mp3	对面	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%AF%B9%E9%9D%A2.mp3
+w320.mp3	本子	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E6%9C%AC%E5%AD%90.mp3
+w322.mp3	门	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E9%97%A8.mp3
+w323.mp3	班长	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E7%8F%AD%E9%95%BF.mp3
+w324.mp3	校长	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E6%A0%A1%E9%95%BF.mp3
+w325.mp3	为什么	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E4%B8%BA%E4%BB%80%E4%B9%88.mp3
+w326.mp3	越来越	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E8%B6%8A%E6%9D%A5%E8%B6%8A_.mp3
+
+
+w327.mp3	吗	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%90%97.mp3
+w328.mp3	呢	https://github.com/hugolpz/audio-cmn/blob/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk/cmn-%E5%91%A2.mp3

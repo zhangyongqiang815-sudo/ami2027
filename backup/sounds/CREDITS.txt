@@ -1,0 +1,58 @@
+拼音 11.1 · 声母、韵母、整体认读、拼读与入门 12 步，另含部分数字与问候语（eo 前缀）
+前四组点读采用同一课的完整音节示范 bo、po、mo、fo、de、te、ne、le、ge、ke、he、ji、qi、xi，帮助听清起音。默认原速，无电子拉伸。
+Comunidad Autónoma Andaluza, Consejería de Educación · EOI_CH1 · China y su lengua 走进中文世界
+El sistema Pinyin 拼音 · ¿Qué número es este? 这是几？ · EOI_CH1_U2_T3: Estoy bien, ¿y tú? · EOI_CH1_U2_T1 · EOI_CH1_U3_T1
+Olga Osuna Gómez (diseño, redacción y ejercicios); Lan Xu (creaciones multimedia y técnica); Qi Zhou Cao (diseño general y asesoramiento)
+U2 T3: Olga Osuna Gómez (diseño, redacción y ejercicios); Lan Xu (creaciones multimedia y técnica).
+Material original y adaptaciones de audio (Study Site) · CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/
+Study Site 对原录音裁切首尾静音或底噪，调节固定增益并转为单声道 MP3，未改变音高、语速或合成语音。修改后的录音按相同许可分享，仅限非商业用途。原作者与机构未为本站背书。教材未对每一段标注配音人。
+https://edea.juntadeandalucia.es/bancorecursos/file/cad1a651-45db-497a-8004-529f6d93c359/1/EOI_CH1_U1_T2_Contenidos_2526_web.zip/32_aprende_.html
+https://edea.juntadeandalucia.es/bancorecursos/file/cad1a651-45db-497a-8004-529f6d93c359/1/EOI_CH1_U1_T2_Contenidos_2526_web.zip/42_aprende_.html
+https://edea.juntadeandalucia.es/bancorecursos/file/cad1a651-45db-497a-8004-529f6d93c359/1/EOI_CH1_U1_T2_Contenidos_2526_web.zip/22_aprende_.html
+https://edea.juntadeandalucia.es/bancorecursos/file/9820b33d-bf14-47dc-ab03-89b5aaaef478/1/EOI_CH1_U1_T4_Contenidos_2526_web.zip/21_vocales_simples_y_tonos.html
+https://edea.juntadeandalucia.es/bancorecursos/file/9820b33d-bf14-47dc-ab03-89b5aaaef478/1/EOI_CH1_U1_T4_Contenidos_2526_web.zip/42_un_buen_amigo.html
+https://edea.juntadeandalucia.es/bancorecursos/file/83642539-56d3-495b-b63a-66446771d86e/1/EOI_CH1_U2_T1_Contenidos_2526.zip/11_qu_mes_es_este.html
+https://edea.juntadeandalucia.es/bancorecursos/file/4b142e46-6d0a-4dfd-a50e-5f2a3a00787c/1/EOI_CH1_U3_T1_Contenidos_2627_v02.zip/12_es_este_tu_pap_o_no.html
+https://edea.juntadeandalucia.es/bancorecursos/file/4b142e46-6d0a-4dfd-a50e-5f2a3a00787c/1/EOI_CH1_U3_T1_Contenidos_2627_v02.zip/11_no_tenemos_hijs.html
+https://edea.juntadeandalucia.es/bancorecursos/file/9820b33d-bf14-47dc-ab03-89b5aaaef478/1/EOI_CH1_U1_T4_Contenidos_2526_web.zip/11_los_gestos_de_los_nmeros.html
+https://edea.juntadeandalucia.es/bancorecursos/file/9820b33d-bf14-47dc-ab03-89b5aaaef478/1/EOI_CH1_U1_T4_Contenidos_2526_web.zip/41_este_es_esta_es.html
+https://edea.juntadeandalucia.es/bancorecursos/file/9820b33d-bf14-47dc-ab03-89b5aaaef478/1/EOI_CH1_U1_T4_Contenidos_2526_web.zip/32_nuevos_caracteres.html
+https://edea.juntadeandalucia.es/bancorecursos/file/f4b9544d-c02a-41a2-96c9-90ea60174f03/1/EOI_CH1_U2_T3_Contenidos_2526_v03.zip/11_hola_cmo_ests.html
+https://edea.juntadeandalucia.es/bancorecursos/file/f4b9544d-c02a-41a2-96c9-90ea60174f03/1/EOI_CH1_U2_T3_Contenidos_2526_v03.zip/12_me_llamo_mara_y_t.html
+https://edea.juntadeandalucia.es/bancorecursos/file/cad1a651-45db-497a-8004-529f6d93c359/1/EOI_CH1_U1_T2_Contenidos_2526_web.zip/aviso_legal.html
+逐文件来源、修改区间及校验值见 sounds/manifest.json。
+
+其余词卡 · yt 前缀 · Yue Tan, Nicolas Vion, Hugo Pierre Lopez · Audio-CMN · CC BY-SA 4.0
+https://github.com/hugolpz/audio-cmn/tree/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/hsk
+https://creativecommons.org/licenses/by-sa/4.0/
+Study Site 保留完整单字或裁出独立音节，部分去除首尾杂声后转为单声道 MP3。每条改动见 manifest.json。改编音档按 CC BY-SA 4.0 分享。
+
+其他词句及旧版素材存档（下列音档不参与第 11 版拼音课）
+教学音档 · rec 前缀
+・2017 © 教育部，國語注音符號手冊-開放部件。
+・此素材依「創用CC 姓名標示 4.0 國際版本」授權條款進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。
+・創用CC 姓名標示 4.0 國際版授權條款：https://creativecommons.org/licenses/by/4.0/deed.zh_TW
+https://language.moe.gov.tw/001/Upload/files/SITE_CONTENT/M0001/deploy/index.html
+https://language.moe.gov.tw/001/Upload/files/SITE_CONTENT/M0001/deploy/bopomofo_materials_20170213.zip
+手册单音原始 WAV 转单声道 MP3，音量 -2 dB。原单位未列出个人姓名，未为本站审音。
+
+普通话单音节录音 · 音源及许可
+Mandarin syllable recordings · Credits and licences
+
+Audio-CMN (CCBYSA-4.0, 2015), Chen Wang, Yue Tan, Nicolas Vion, Hugo Pierre Lopez.
+https://github.com/hugolpz/audio-cmn
+https://creativecommons.org/licenses/by-sa/4.0/
+
+录音人
+Chen Wang（syllabs）、Yue Tan（HSK）。原始路径、录音人及校验值见 manifest.json。
+
+原始音节录音内嵌声明 · Original syllable metadata
+Copyright© 2013 Wang Chen, Lopez Hugo, Vion Nicolas
+CC BY-SA 3.0
+https://creativecommons.org/licenses/by-sa/3.0/
+
+版本及使用说明
+项目仓库标注 CC BY-SA 4.0。原单音节录音另含以上 CC BY-SA 3.0 声明，已原样保留。除下方明确标出的短片段，Audio-CMN 文件只调整了文件名，没有剪辑、合成或转码。逐个文件的来源、发音人和校验值见 manifest.json。
+The repository identifies the collection as CC BY-SA 4.0. The original syllable files retain their embedded CC BY-SA 3.0 notices. Except for the excerpt below, Audio-CMN files were renamed only. Audio and metadata remain unchanged. See manifest.json for paths, speakers and checksums.
+
+https://github.com/hugolpz/audio-cmn/tree/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k
