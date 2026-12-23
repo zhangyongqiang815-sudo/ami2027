@@ -532,6 +532,20 @@ html[data-theme=dark] #slShelf{--s-bg:#111f22;--s-panel:#1a2b2f;--s-ink:#eaf4ef;
 }
 @media(max-width:345px){#slShelf .banner svg{display:none}#slShelf .banner p{max-width:none}#slShelf .word{font-size:13px}#slShelf .idtag{max-width:21%}}
 
+#slShelf .sl-fold,#slShelf .sl-reset{display:none}
+@media(min-width:791px){
+#slShelf.sl-big .sheet{grid-template-columns:1fr}
+#slShelf.sl-big .paper{position:static}
+#slShelf.sl-big .paper iframe{height:78vh}
+}
+@media(max-width:790px){
+#slShelf .sl-zoom{display:none}
+#slShelf .sl-fold{display:inline-flex}
+#slShelf.sl-collapse .paper iframe,#slShelf.sl-collapse .paper .sl-small,#slShelf.sl-collapse .paper>.row>.row{display:none}
+#slShelf .paper .row{gap:5px}
+#slShelf .paper .row :is(button,.sl-link){padding:7px 10px;font-size:13px}
+}
+@media(max-width:540px){#slShelf .sl-reset{display:inline-flex}}
 
 .gateCard{max-height:94vh;overflow:auto}</style>
 </head>
@@ -6518,7 +6532,8 @@ const title=d=>d.year+' '+d.s+' · '+d.kind;
 const qName=q=>q>0?'第 '+q+' 题':'写作';
 const count=o=>Object.values(o||{}).filter(Boolean).length;
 const empty=()=>({a:{},f:{},c:{},q:0,fav:false,done:false});
-let filters=[0,0,0,0],d=null,q=1,data={},scroll=0,storeKey='',owner='',failed=false,returnFocus=null,oldOverflow='',mode='',viewPage=1,showOnly=false;
+const framed=window.self!==window.top;
+let filters=[0,0,0,0],d=null,q=1,data={},scroll=0,storeKey='',owner='',failed=false,returnFocus=null,oldOverflow='',viewPage=1,showOnly=false;
 const volatile={};
 const partFor=(x,no)=>x.parts.find((p,i)=>p[0]===null?no===-i-1:(no>=p[0]&&no<=p[1]));
 const sequence=x=>Array.from({length:x.n},(_,i)=>i+1).concat(x.parts.flatMap((p,i)=>p[0]===null?[-i-1]:[]));
@@ -6550,18 +6565,18 @@ function refreshList(){
  $('slBooks').innerHTML=set.length?set.map(card).join(''):'<div class="blank panelx"><h3>没有符合条件的资料</h3><p class="sl-small">可以换一个科目、年份或进度。</p>'+btn('clear','','查看全部资料','pri')+'</div>';
 }
 function library(){
- d=null;showOnly=false;
+ root.classList.remove('sl-big','sl-collapse');d=null;showOnly=false;
  const recent=docs.filter(x=>x.n&&progress(x).q&&!progress(x).done).sort((a,b)=>progress(b).at-progress(a).at)[0];
  shell('<div class="banner">'+icon+'<div class="eyebrow">2022 — 2026　/　拓展练习</div><h2>华侨港澳台联考</h2><p>大陆高校入学试卷，供课外选练。台湾海外联招模考请回学习站。</p>'+
  btn('open',recent?recent.id:'1001',recent?'继续 '+title(recent)+'　→':'先练 2026 数学真题　→','resume')+'</div>'+
  '<div class="controls"><div class="subjs">'+subs.map((s,i)=>btn('subject',i,s,'','aria-pressed="'+(filters[0]===i)+'"')).join('')+'</div>'+
  '<div class="filter">'+sel(1,'年份',years,filters[1])+sel(2,'卷别',kinds,filters[2])+sel(3,'进度',stats,filters[3])+'<button type="button" id="slClear" class="quiet" data-sl="clear">重置筛选</button></div></div>'+
- '<div class="meter row split"><span id="slTally" role="status"></span>'+btn('clear','','看全部','quiet')+'</div><div class="list" id="slBooks"></div>'+
+ '<div class="meter row split"><span id="slTally" role="status"></span>'+btn('clear','','看全部','quiet sl-reset')+'</div><div class="list" id="slBooks"></div>'+
  '<div class="endnote">'+note+' '+external('https://www.gathq.com/download/','查看来源 ↗','inline')+'<br>收藏、答案和标记只保存在当前浏览器，独立于站内模考。制作人 S LIN</div>');
  refreshList();root.scrollTop=scroll;
 }
 function setPage(pg,force=false){
- const src=d.pdf+'#page='+pg+'&view=FitH';
+ const src=d.pdf+'#page='+pg+'&view=FitH&navpanes=0';
  const frame=$('slFrame');
  if(force||frame.getAttribute('src')!==src){frame.setAttribute('src',src)}
  viewPage=pg;
@@ -6570,14 +6585,15 @@ function setPage(pg,force=false){
  $('slPrevPg').disabled=pg===1;$('slNextPg').disabled=pg===d.pages;
 }
 function openDoc(x){
+ root.classList.remove('sl-big','sl-collapse');
  if(!d)scroll=root.scrollTop;
  d=x;showOnly=false;const r=progress(d),sol=solution(d),read=!d.n;
  q=read?1:sequence(d).includes(r.q)?r.q:d.s==='英语'?21:1;
  r.q=q;r.at=Date.now();save();
  const pair=read?original(d):sol;
  shell('<div class="row split titlex"><h2>'+title(d)+'</h2><div class="row">'+(pair?btn('open',pair.id,read?'配套真题':'配套解析','quiet'):'')+external(d.src,'来源 ↗','inline')+'</div></div>'+
- '<div class="sheet"><div class="paper panelx"><div class="row split"><div class="row"><button type="button" data-sl="pg" data-v="-1" aria-label="上一页" id="slPrevPg">‹</button><span class="sl-small" id="slPage"></span><button type="button" data-sl="pg" data-v="1" aria-label="下一页" id="slNextPg">›</button></div><a class="sl-link pri" id="slPDF" target="_blank" rel="noreferrer noopener">打开 PDF ↗</a></div>'+
- '<iframe id="slFrame" referrerpolicy="no-referrer" title="'+title(d)+' 原始 PDF"></iframe><div class="sl-small">预览空白或页码未跳转时，点「打开第几页」并在 PDF 内翻页。'+external(d.pdf,'完整文件 ↗','inline')+' · '+(d.size>1024?(d.size/1024).toFixed(1)+' MB':d.size+' KB')+'</div></div>'+
+ '<div class="sheet"><div class="paper panelx"><div class="row split"><div class="row"><button type="button" data-sl="pg" data-v="-1" aria-label="上一页" id="slPrevPg">‹</button><span class="sl-small" id="slPage"></span><button type="button" data-sl="pg" data-v="1" aria-label="下一页" id="slNextPg">›</button></div>'+btn('zoom','','放大原卷','sl-zoom')+btn('fold','','收起原卷','sl-fold')+'<a class="sl-link pri" id="slPDF" target="_blank" rel="noreferrer noopener">打开 PDF ↗</a></div>'+
+ '<iframe id="slFrame" referrerpolicy="no-referrer" title="'+title(d)+' 原始 PDF"></iframe><div class="sl-small">预览空白或页码未跳转时，点上方页码链接，在 PDF 内翻页。'+external(d.pdf,'完整文件 ↗','inline')+' · '+(d.size>1024?(d.size/1024).toFixed(1)+' MB':d.size+' KB')+'</div></div>'+
  '<div class="answer panelx" id="slAnswer"></div></div><p class="endnote">'+note+'</p>');
  if(read){$('slAnswer').innerHTML='<h3>先做题，再对答案</h3><p class="lite">这份解析由原站整理。核对后，可回到配套真题标记要复习的题目。</p>'+btn('open',pair.id,'去做 '+title(pair),'pri wide')+'<div class="gap" id="slDone"></div>';drawDone();setPage(1)}
  else{draw(true)}
@@ -6615,12 +6631,12 @@ function jump(no,section=false){
 }
 function selectDoc(x){
  if(!x)return;
- if(!d&&location.hash==='#papers')try{history.pushState(null,'','#papers/'+x.id)}catch(e){}
+ if(!framed){if(!d&&location.hash==='#papers')try{history.pushState(null,'','#papers/'+x.id)}catch(e){}
  else try{history.replaceState(null,'','#papers/'+x.id)}catch(e){}
- openDoc(x);
+ }openDoc(x);
 }
 function back(){
- try{history.replaceState(null,'','#papers')}catch(e){}
+ if(!framed)try{history.replaceState(null,'','#papers')}catch(e){}
  library();
 }
 function begin(){
@@ -6633,6 +6649,7 @@ function begin(){
  try{data=volatile[storeKey]||JSON.parse(localStorage.getItem(storeKey)||'{}')}catch(e){data={};failed=true}
  if(!data||typeof data!=='object'||Array.isArray(data))data={};
  root.focus({preventScroll:true});
+ document.body.querySelectorAll(':scope > header,:scope > main,:scope > #gate').forEach(el=>{if(!el.hasAttribute('inert')){el.setAttribute('inert','');el.dataset.slInert='1'}});
 }
 function route(){
  const m=location.hash.match(/^#papers(?:\/(\d+))?$/);
@@ -6640,7 +6657,8 @@ function route(){
  begin();if(m[1]&&index.has(m[1]))openDoc(index.get(m[1]));else library()
 }
 function exitShelf(clear=true){
- if(clear)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ if(clear&&!framed)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ document.querySelectorAll('[data-sl-inert="1"]').forEach(el=>{el.removeAttribute('inert');delete el.dataset.slInert});
  root.hidden=true;root.innerHTML='';d=null;document.body.style.overflow=oldOverflow;
  if(returnFocus&&returnFocus.focus)returnFocus.focus({preventScroll:true})
 }
@@ -6666,6 +6684,8 @@ root.addEventListener('click',e=>{
  if(act==='open')return selectDoc(x);
  if(!d)return;
  const r=progress(d);
+ if(act==='zoom'){const big=root.classList.toggle('sl-big');root.classList.remove('sl-collapse');b.textContent=big?'并排答题':'放大原卷';root.scrollTop=0;return}
+ if(act==='fold'){const fold=root.classList.toggle('sl-collapse');b.textContent=fold?'展开原卷':'收起原卷';return}
  if(act==='pg')return setPage(Math.min(d.pages,Math.max(1,viewPage+(+v))));
  if(act==='startPage')return setPage(+v);
  if(act==='finish'){r.done=!r.done;save();return drawDone()}
@@ -6683,7 +6703,9 @@ root.addEventListener('click',e=>{
  if(showOnly&&!issues(r).includes(q))showOnly=false;
  save();draw();
 });
-window.addEventListener('hashchange',route);
+if(framed){document.addEventListener('click',event=>{
+ if(event.target.closest('a[href="#papers"]')){event.preventDefault();begin();library()}
+})}else window.addEventListener('hashchange',route);
 document.addEventListener('keydown',e=>{if(root.hidden)return;if(e.key==='Escape'){e.preventDefault();if(d)back();else exitShelf();return}
  if(e.key==='Tab'){const list=Array.from(root.querySelectorAll('button:enabled,a[href],select,textarea,iframe')).filter(x=>x.offsetWidth>0);if(!list.length)return;const first=list[0],last=list[list.length-1];if(e.shiftKey&&(document.activeElement===first||document.activeElement===root)){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
 route();
