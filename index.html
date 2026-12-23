@@ -136,13 +136,19 @@
   .foot{font-size:11.5px;color:var(--muted);margin-top:18px;line-height:1.7}
   .foot a{color:var(--muted)}
 </style>
+<style>
+.sl-enter{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);color:var(--ink);border:1px solid var(--line2);border-radius:16px;padding:14px 18px;margin:0 0 14px;text-decoration:none;box-shadow:var(--shadow);line-height:1.5}
+.sl-enter strong{font-size:17px;letter-spacing:.03em}.sl-enter small{display:block;font-size:12px;color:var(--ink2);margin-top:3px}.sl-enter>span:last-child{display:block;text-align:center;border-radius:10px;padding:10px 14px;background:#175752;color:white;font-weight:600;white-space:nowrap;font-size:14px}
+.sl-gate{color:var(--brandInk);display:block;text-align:center;padding:10px;font-size:14px}
+</style>
+<meta name="author" content="S LIN">
 </head>
 <body>
 <header>
   <div class="hIn">
     <div class="hTop">
       <h1>海外联招 2027 · 第一类组</h1>
-      <span class="sub">五科练习 · 复习卡 · 错题本</span>
+      <span class="sub">五科练习 · 复习卡 · 错题本 · S LIN</span>
     </div>
     <div class="hRow">
       <div class="bar"><i id="bar"></i></div>
@@ -162,6 +168,7 @@
 <main>
   <!-- ============ 今日 ============ -->
   <section class="tab on" id="tab-today">
+    <a class="sl-enter" href="study.html#papers"><span><strong>拓展试卷库 · 2022–2026</strong><small>大陆华侨港澳台联考 · 47 份试卷与 5 份解析</small></span><span>选卷练习 →</span></a>
     <div class="card">
       <div class="kpis">
         <div class="kpi"><div class="k">今日已做</div><div class="v" id="kToday">0 <small>题</small></div></div>
@@ -201,6 +208,7 @@
 
   <!-- ============ 题库 ============ -->
   <section class="tab" id="tab-practice">
+    <a class="sl-enter" href="study.html#papers"><span><strong>拓展试卷库 · 2022–2026</strong><small>大陆华侨港澳台联考 · 47 份试卷与 5 份解析</small></span><span>选卷练习 →</span></a>
     <div id="quizBox">
       <h2>按科目练</h2>
       <div class="subjGrid" id="subjGrid"></div>
