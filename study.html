@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#e9e1cf">
-<meta name="build" content="v0.13.0-2026-12-23">
+<meta name="build" content="v0.13.1-2026-12-23">
 <title>海外联招 2027 · 第一类组 学习站</title>
 <style>
   :root{
@@ -410,11 +410,8 @@ dialog.jr[open]{display:flex;flex-direction:column}
 
 </style>
 <style>
-.sl-enter{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);color:var(--ink);border:1px solid var(--line2);border-radius:16px;padding:14px 18px;margin:0 0 14px;text-decoration:none;box-shadow:var(--shadow);line-height:1.5}
-.sl-enter strong{font-size:17px;letter-spacing:.03em}.sl-enter small{display:block;font-size:12px;color:var(--ink2);margin-top:3px}.sl-enter>span:last-child{display:block;text-align:center;border-radius:10px;padding:10px 14px;background:#175752;color:white;font-weight:600;white-space:nowrap;font-size:14px}
-.sl-gate{color:var(--brandInk);display:block;text-align:center;padding:10px;font-size:14px}
 #slShelf{--s-bg:#f6f5ef;--s-panel:#fffefa;--s-ink:#142f32;--s-sub:#496361;--s-edge:#d5dfd9;--s-ac:#08655e;--s-soft:#deeee7;--s-red:#9e3d24;--s-rose:#ffe9de;--s-gold:#f4cb7a;--s-dark:#103b3e;--s-shadow:0 7px 22px #19363008;
-position:fixed;inset:0;display:block;z-index:20000;background:var(--s-bg);color:var(--s-ink);font:400 15px/1.56 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;overflow-y:auto;overscroll-behavior:contain;font-variant-numeric:tabular-nums;word-break:normal;overflow-wrap:anywhere;isolation:isolate;color-scheme:light}
+display:block;background:var(--s-bg);color:var(--s-ink);font:400 15px/1.56 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;word-break:normal;overflow-wrap:anywhere;isolation:isolate;color-scheme:light}
 html[data-theme=dark] #slShelf{--s-bg:#111f22;--s-panel:#1a2b2f;--s-ink:#eaf4ef;--s-sub:#b0c7c3;--s-edge:#375256;--s-ac:#91dfcc;--s-soft:#20413f;--s-red:#ffbd9c;--s-rose:#4e3026;--s-dark:#0b3639;color-scheme:dark}
 #slShelf [hidden],#slShelf[hidden]{display:none!important}#slShelf *{box-sizing:border-box;min-width:0}
 #slShelf :is(button,select,input,textarea,a){font:inherit;color:inherit}
@@ -428,10 +425,6 @@ html[data-theme=dark] #slShelf{--s-bg:#111f22;--s-panel:#1a2b2f;--s-ink:#eaf4ef;
 #slShelf .row{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
 #slShelf .split{justify-content:space-between}
 #slShelf .wrapx{margin:auto;width:min(100% - 36px,1060px)}
-#slShelf .mast{padding-top:env(safe-area-inset-top);background:var(--s-panel);border-bottom:1px solid var(--s-edge);position:sticky;top:0;z-index:4}
-#slShelf .mast>.row{min-height:58px;gap:8px;flex-wrap:nowrap}
-#slShelf .idtag{overflow:hidden;text-overflow:ellipsis;max-width:32%;white-space:nowrap;color:var(--s-sub);font-size:12px}
-#slShelf .word{font-weight:720;letter-spacing:.06em;font-size:15px}
 #slShelf .sl-small{font-size:13px;line-height:1.62;color:var(--s-sub)}
 #slShelf .stage{padding:22px 0 calc(60px + env(safe-area-inset-bottom))}
 #slShelf .banner{position:relative;isolation:isolate;overflow:hidden;border-radius:21px;padding:28px 32px;background:linear-gradient(115deg,#12393e,#125650);color:#fcfaf2}
@@ -468,7 +461,7 @@ html[data-theme=dark] #slShelf{--s-bg:#111f22;--s-panel:#1a2b2f;--s-ink:#eaf4ef;
 #slShelf .titlex{margin:0 0 14px}
 #slShelf .sheet{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(320px,1fr);gap:16px;align-items:start}
 #slShelf .panelx{background:var(--s-panel);border-radius:15px;border:1px solid var(--s-edge);padding:17px;box-shadow:var(--s-shadow)}
-#slShelf .paper{padding:10px;position:sticky;top:72px}
+#slShelf .paper{padding:10px;position:sticky;top:var(--sl-sticky,145px)}
 #slShelf .paper iframe{border:0;width:100%;height:clamp(340px,63vh,830px);background:white;border-radius:7px;display:block;margin:9px 0}
 #slShelf .paper .sl-small{padding:5px 3px}
 #slShelf .answer select{width:100%;font-size:15px;margin:12px 0;display:block;text-overflow:ellipsis}
@@ -503,11 +496,7 @@ html[data-theme=dark] #slShelf{--s-bg:#111f22;--s-panel:#1a2b2f;--s-ink:#eaf4ef;
 #slShelf .book{gap:10px}
 }
 @media(max-width:540px){
-.sl-enter{padding:12px;gap:6px}.sl-enter strong{font-size:15px}.sl-enter small{font-size:11px}.sl-enter>span:last-child{font-size:13px;padding:9px}
 #slShelf .wrapx{width:calc(100% - 24px)}
-#slShelf .mast>.row{min-height:52px;gap:4px}
-#slShelf .word{font-size:14px}
-#slShelf .idtag{font-size:11px}
 #slShelf .stage{padding-top:12px}
 #slShelf .banner{border-radius:15px;padding:18px 15px}
 #slShelf .banner svg{width:116px;right:-9px;top:34px;transform:none}
@@ -546,6 +535,33 @@ html[data-theme=dark] #slShelf{--s-bg:#111f22;--s-panel:#1a2b2f;--s-ink:#eaf4ef;
 #slShelf .paper .row :is(button,.sl-link){padding:7px 10px;font-size:13px}
 }
 @media(max-width:540px){#slShelf .sl-reset{display:inline-flex}}
+body.sl-reading>main,body.sl-reading>#gate,body.sl-reading>main+div:not([id]),body.sl-reading>header .hRow .bar,body.sl-reading>header #prog{display:none!important}
+body.sl-reading>header .hRow:before{content:"拓展试卷 · 52 份";font-size:12px;line-height:1.6;color:var(--brandInk);font-weight:600;margin-right:auto}
+body.sl-reading{background:var(--bg);padding-bottom:0}
+#slShelf{--s-bg:var(--bg);--s-panel:var(--card);--s-ink:var(--ink);--s-sub:var(--ink2);--s-edge:var(--line);min-height:calc(100vh - var(--sl-sticky,145px));background:var(--bg)}
+#slShelf .stage{padding-top:14px}
+#slShelf .sl-crumb{margin-bottom:8px}
+#slShelf .sl-crumb .quiet{padding-left:0}
+#slShelf .banner{padding:23px 25px;border-radius:16px;background:linear-gradient(115deg,#16384b,#215a68)}
+#slShelf .banner h2{font-size:25px}
+#slShelf .banner svg{width:222px}
+#slShelf .banner .resume{margin-top:12px}
+#slShelf:not(:has(.sheet))>.wrapx{max-width:796px}
+nav.tabs button[data-sl-tab]{position:relative;border-color:var(--brand2);color:var(--brandInk);background:var(--brandSoft);font-weight:650}
+nav.tabs button[data-sl-tab][aria-selected=true]{background:var(--brand);border-color:var(--brand);color:white}
+nav.tabs button[data-sl-tab]:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+nav.tabs button[data-sl-tab] i{opacity:1}
+nav.tabs button[data-sl-tab] b{font-size:13px}
+@media(max-width:600px){
+ nav.tabs{gap:3px}
+ nav.tabs button{padding-inline:0;flex:1 1 0;min-width:0;min-height:41px}
+ #slShelf .banner{padding:15px}
+ #slShelf .banner h2{font-size:21px}
+ #slShelf .banner svg{width:110px;right:-4px;top:38%;transform:translateY(-50%)}
+ #slShelf .banner p{max-width:calc(100% - 82px);font-size:12px}
+ #slShelf .stage{padding-top:12px}
+}
+@media(max-width:345px){#slShelf .banner p{max-width:none}}
 
 .gateCard{max-height:94vh;overflow:auto}</style>
 </head>
@@ -567,6 +583,7 @@ html[data-theme=dark] #slShelf{--s-bg:#111f22;--s-panel:#1a2b2f;--s-ink:#eaf4ef;
     <nav class="tabs" role="tablist">
       <button type="button" data-tab="study" aria-selected="true"><b>学</b><i>今日</i></button>
       <button type="button" data-tab="practice" aria-selected="false"><b>练</b><i>题库</i></button>
+      <button type="button" id="slTrialTab" data-sl-tab aria-controls="slShelf" aria-selected="false" aria-label="试卷" role="tab"><b>卷</b><i>试卷</i></button>
       <button type="button" data-tab="listen" aria-selected="false"><b>听</b><i>听力</i></button>
       <button type="button" data-tab="write" aria-selected="false"><b>写</b><i>作文</i></button>
       <button type="button" data-tab="test" aria-selected="false"><b>测</b><i>小测</i></button>
@@ -585,7 +602,6 @@ html[data-theme=dark] #slShelf{--s-bg:#111f22;--s-panel:#1a2b2f;--s-ink:#eaf4ef;
       <button type="button" class="jr-main" data-joint-room>选一节开练 ↗</button>
       <div class="jr-foot"><button type="button" data-joint-drill>阅读与综合题</button><span>·</span><button type="button" data-joint-essay>独立作文</button><a href="https://ami-yangon-2027.pages.dev/tocfl.html">TOCFL 听读 →</a></div>
     </div>
-    <a class="sl-enter" href="#papers"><span><strong>拓展试卷库 · 2022–2026</strong><small>大陆华侨港澳台联考 · 47 份试卷与 5 份解析</small></span><span>选卷练习 →</span></a>
     <div class="hubGrid">
       <button type="button" class="hub hubWide" data-daily="1"><span class="hn">学 · 今日（从这里开始）</span><span class="hd">今天的 10 题：国文 3 · 英文 3 · 数学 2 · 历史 1 · 地理 1</span><span class="hb">做完自动判分、给详解，错的进错题本</span></button>
       <button type="button" class="hub" data-goto="practice"><span class="hn">练 · 题库</span><span class="hd"><span id="bankTotal">—</span> 题 · 含听力</span><span class="hb">按科目 / 随机 / 数学无限题</span></button>
@@ -691,7 +707,6 @@ html[data-theme=dark] #slShelf{--s-bg:#111f22;--s-panel:#1a2b2f;--s-ink:#eaf4ef;
 
   <!-- ============ 练 ============ -->
   <section class="tab" id="tab-practice">
-    <a class="sl-enter" href="#papers"><span><strong>拓展试卷库 · 2022–2026</strong><small>大陆华侨港澳台联考 · 47 份试卷与 5 份解析</small></span><span>选卷练习 →</span></a>
     <div class="jr-drills" id="joint-drills"></div>
     <p class="jr-note"><a href="https://ami-yangon-2027.pages.dev/math/">拾阶数学 · 基础诊断与 90 分钟练习 ↗</a></p>
     <div id="practiceHome"></div>
@@ -933,7 +948,7 @@ html[data-theme=dark] #slShelf{--s-bg:#111f22;--s-panel:#1a2b2f;--s-ink:#eaf4ef;
 </main>
 
 <div style="max-width:820px;margin:0 auto;padding:2px 12px 22px;text-align:center;font-size:11px;color:var(--muted);line-height:1.8">
-  <a href="./backup/">备用网站总入口</a><br><span id="verLine">版本 v0.13.0 · 2026-12-23 · <span id="totalJoint"></span> · 24 篇范文</span><br>
+  <a href="./backup/">备用网站总入口</a><br><span id="verLine">版本 v0.13.1 · 2026-12-23 · <span id="totalJoint"></span> · 24 篇范文</span><br>
   <span style="opacity:.75">联招 2027 第一类组 · 学习工具，不是官方文件</span>
 </div>
 
@@ -946,7 +961,7 @@ html[data-theme=dark] #slShelf{--s-bg:#111f22;--s-panel:#1a2b2f;--s-ink:#eaf4ef;
     <input id="gPwd" class="gInput" type="password" maxlength="20" placeholder="本机口令（可不填，请勿使用账号密码）" autocomplete="new-password">
     <div class="gErr" id="gErr"></div>
     <button type="button" class="btn p big" id="gGo" style="margin-top:4px">进入学习站</button>
-    <a class="sl-gate" href="#papers">访客浏览 · 52 份拓展资料 →</a><div class="gFoot" id="gFoot">这台设备最多 10 个名字 · 进度只存在这台设备，不上传</div>
+    <div class="gFoot" id="gFoot">这台设备最多 10 个名字 · 进度只存在这台设备，不上传</div>
   </div>
 </div>
 
@@ -1466,6 +1481,10 @@ window.attachJointRoom = function ({Q, first, state, save, mix, drill, stamp, on
   var MAX_USERS = 10;
   window.slCurrentUser = function(){
     return document.getElementById('gate').hidden && PROFILES.active ? PROFILES.active : '';
+  };
+  window.slCanOpen = function(){
+    if (quiz && quiz.i < quiz.list.length) {toast("请先答完本组题，或点「先不做了」再看试卷");return false}
+    return true;
   };
   var PROFILES = { users: {}, order: [], active: "" };
 
@@ -4769,6 +4788,10 @@ var WCONFUSE = [
     S = freshState();
     loadFrom(userKey(name));
     gateHide();
+    if(window.slPendingTab && document.querySelector('nav.tabs [data-tab="'+window.slPendingTab+'"]')){
+      S.tab=window.slPendingTab;
+      window.slPendingTab='';
+    }
     renderAll();
     toast("已进入「" + name + "」的进度");
   }
@@ -6514,7 +6537,7 @@ var WCONFUSE = [
   }
 })();
 </script>
-<div id="slShelf" lang="zh-CN" role="dialog" aria-modal="true" aria-label="华侨港澳台联考试卷库" tabindex="-1" hidden></div>
+<section id="slShelf" lang="zh-CN" role="tabpanel" aria-labelledby="slTrialTab" hidden></section>
 <script>
 /* S LIN · supplemental exam library. Public metadata only; the files stay at their source. */
 (function(){
@@ -6523,6 +6546,11 @@ const docs=[{"id":"1001","year":2026,"kind":"真题","s":"数学","pages":4,"src
 const index=new Map(docs.map(x=>[x.id,x]));
 const root=document.getElementById('slShelf');
 const $=id=>document.getElementById(id);
+const tab=document.querySelector('nav.tabs [data-sl-tab]');
+const header=document.querySelector('body>header');
+const toY=y=>window.scrollTo(0,y);
+const updateHeight=()=>{root.style.setProperty('--sl-sticky',header.offsetHeight+10+'px')};
+const gate=$('gate');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const external=(url,label,cls='sl-link')=>'<a class="'+cls+'" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" href="'+esc(url)+'">'+label+'</a>';
 const btn=(job,key,label,cls='',attr='')=>'<button type="button" class="'+cls+'" data-sl="'+job+'" data-v="'+esc(key)+'" '+attr+'>'+label+'</button>';
@@ -6533,7 +6561,7 @@ const qName=q=>q>0?'第 '+q+' 题':'写作';
 const count=o=>Object.values(o||{}).filter(Boolean).length;
 const empty=()=>({a:{},f:{},c:{},q:0,fav:false,done:false});
 const framed=window.self!==window.top;
-let filters=[0,0,0,0],d=null,q=1,data={},scroll=0,storeKey='',owner='',failed=false,returnFocus=null,oldOverflow='',viewPage=1,showOnly=false;
+let filters=[0,0,0,0],d=null,q=1,data={},scroll=0,storeKey='',owner='',failed=false,prior=null,priorY=0,viewPage=1,showOnly=false;
 const volatile={};
 const partFor=(x,no)=>x.parts.find((p,i)=>p[0]===null?no===-i-1:(no>=p[0]&&no<=p[1]));
 const sequence=x=>Array.from({length:x.n},(_,i)=>i+1).concat(x.parts.flatMap((p,i)=>p[0]===null?[-i-1]:[]));
@@ -6546,7 +6574,8 @@ const save=()=>{volatile[storeKey]=data;try{localStorage.setItem(storeKey,JSON.s
 const note='原卷和解析由景于行联考网提供，点开时从原站加载。试卷属于大陆华侨港澳台联考，仅供台湾海外联招补充练习。';
 const icon='<svg viewBox="0 0 260 168" aria-hidden="true" fill="none"><circle cx="133" cy="82" r="80" fill="#90d3bd" opacity=".12"/><circle cx="133" cy="82" r="69" stroke="#f6d486" stroke-dasharray="1 6"/><path d="M39 109h18m-9-9v18m150-94h12m-6-6v12" stroke="#e6c581" stroke-width="2"/><g transform="rotate(-13 120 95)"><rect x="82" y="23" width="90" height="120" rx="6" fill="#80bdb2" stroke="#0b4846" stroke-width="2"/><path d="M94 42h50" stroke="#e7f1df" stroke-width="4"/></g><g transform="rotate(8 140 86)"><rect x="100" y="24" width="90" height="122" rx="6" fill="#fbf2d8" stroke="#0b4846" stroke-width="2"/><path d="M112 42h36" stroke="#194f52" stroke-width="6"/><path d="M112 52h61m-61 9h53m-53 48h66m-66 9h59m-59 9h22" stroke="#95aca1" stroke-width="3"/><path d="M114 96l17-24 19 24z" stroke="#1b635c" stroke-width="2.5"/><circle cx="158" cy="85" r="12" stroke="#c78e39" stroke-width="2.5"/></g><g transform="rotate(32 200 90)"><rect x="194" y="39" width="11" height="83" fill="#efbb5b" rx="3"/><path d="M194 122h11l-5.5 15z" fill="#f7e6c0"/><path d="M194 50h11" stroke="#265959" stroke-width="4"/></g></svg>';
 function shell(inner){
- root.innerHTML='<div class="mast"><div class="wrapx row split">'+btn(d?'back':'close','','← '+(d?'全部资料':'学习站'),'quiet')+'<div class="word">S LIN　/　试卷库</div><span class="idtag">'+esc(owner)+' · 本机</span></div></div><div class="wrapx stage"><div id="slWarn" class="snote" role="alert" '+(failed?'':'hidden')+'>浏览器未能保存进度。关闭页面后，本次练习可能丢失。</div>'+inner+'</div>';
+ const top=d?'<div class="row split sl-crumb">'+btn('back','','← 试卷列表','quiet')+'<span class="sl-small">'+esc(owner)+' · 本机保存</span></div>':'';
+ root.innerHTML='<div class="wrapx stage">'+top+'<div id="slWarn" class="snote" role="alert" '+(failed?'':'hidden')+'>浏览器未能保存进度。关闭页面后，本次练习可能丢失。</div>'+inner+'</div>';
 }
 function filtered(){return docs.filter(x=>{
  const f=filters,r=progress(x);
@@ -6567,13 +6596,13 @@ function refreshList(){
 function library(){
  root.classList.remove('sl-big','sl-collapse');d=null;showOnly=false;
  const recent=docs.filter(x=>x.n&&progress(x).q&&!progress(x).done).sort((a,b)=>progress(b).at-progress(a).at)[0];
- shell('<div class="banner">'+icon+'<div class="eyebrow">2022 — 2026　/　拓展练习</div><h2>华侨港澳台联考</h2><p>大陆高校入学试卷，供课外选练。台湾海外联招模考请回学习站。</p>'+
+ shell('<div class="banner">'+icon+'<div class="eyebrow">2022 — 2026　/　拓展练习</div><h2>华侨港澳台联考</h2><p>拓展试卷单独记录，成绩不计入原题库和台湾海外联招模考。</p>'+
  btn('open',recent?recent.id:'1001',recent?'继续 '+title(recent)+'　→':'先练 2026 数学真题　→','resume')+'</div>'+
  '<div class="controls"><div class="subjs">'+subs.map((s,i)=>btn('subject',i,s,'','aria-pressed="'+(filters[0]===i)+'"')).join('')+'</div>'+
  '<div class="filter">'+sel(1,'年份',years,filters[1])+sel(2,'卷别',kinds,filters[2])+sel(3,'进度',stats,filters[3])+'<button type="button" id="slClear" class="quiet" data-sl="clear">重置筛选</button></div></div>'+
  '<div class="meter row split"><span id="slTally" role="status"></span>'+btn('clear','','看全部','quiet sl-reset')+'</div><div class="list" id="slBooks"></div>'+
- '<div class="endnote">'+note+' '+external('https://www.gathq.com/download/','查看来源 ↗','inline')+'<br>收藏、答案和标记只保存在当前浏览器，独立于站内模考。制作人 S LIN</div>');
- refreshList();root.scrollTop=scroll;
+ '<div class="endnote">'+note+' '+external('https://www.gathq.com/download/','查看来源 ↗','inline')+'<br>收藏、答案和标记只保存在当前浏览器，独立于站内模考。制作人 S LIN　'+btn('close','','返回上一栏','quiet')+'</div>');
+ refreshList();toY(scroll);
 }
 function setPage(pg,force=false){
  const src=d.pdf+'#page='+pg+'&view=FitH&navpanes=0';
@@ -6586,7 +6615,7 @@ function setPage(pg,force=false){
 }
 function openDoc(x){
  root.classList.remove('sl-big','sl-collapse');
- if(!d)scroll=root.scrollTop;
+ if(!d)scroll=window.scrollY||0;
  d=x;showOnly=false;const r=progress(d),sol=solution(d),read=!d.n;
  q=read?1:sequence(d).includes(r.q)?r.q:d.s==='英语'?21:1;
  r.q=q;r.at=Date.now();save();
@@ -6597,7 +6626,7 @@ function openDoc(x){
  '<div class="answer panelx" id="slAnswer"></div></div><p class="endnote">'+note+'</p>');
  if(read){$('slAnswer').innerHTML='<h3>先做题，再对答案</h3><p class="lite">这份解析由原站整理。核对后，可回到配套真题标记要复习的题目。</p>'+btn('open',pair.id,'去做 '+title(pair),'pri wide')+'<div class="gap" id="slDone"></div>';drawDone();setPage(1)}
  else{draw(true)}
- root.scrollTop=0;
+ toY(0);
 }
 function drawDone(){$('slDone').innerHTML=btn('finish','',progress(d).done?'✓ 已完成 · 重新打开':'标为已完成','wide')}
 function draw(move=false){
@@ -6627,41 +6656,66 @@ function draw(move=false){
 }
 function jump(no,section=false){
  if(!sequence(d).includes(no))return;
- q=no;const r=progress(d);r.q=no;r.at=Date.now();save();draw(true);if(section)setPage(partFor(d,q)[3]);root.scrollTop=0;
+ q=no;const r=progress(d);r.q=no;r.at=Date.now();save();draw(true);if(section)setPage(partFor(d,q)[3]);toY(0);
 }
 function selectDoc(x){
  if(!x)return;
- if(!framed){if(!d&&location.hash==='#papers')try{history.pushState(null,'','#papers/'+x.id)}catch(e){}
- else try{history.replaceState(null,'','#papers/'+x.id)}catch(e){}
- }openDoc(x);
+ if(!framed)try{history.replaceState(null,'','#papers/'+x.id)}catch(e){}
+ openDoc(x);
 }
 function back(){
  if(!framed)try{history.replaceState(null,'','#papers')}catch(e){}
  library();
 }
 function begin(){
- if(!root.hidden)return;
- returnFocus=document.activeElement;oldOverflow=document.body.style.overflow;
- document.body.style.overflow='hidden';
+ if(!root.hidden)return true;
+ if(window.slCanOpen && !window.slCanOpen())return false;
+ prior=header.querySelector('button[data-tab][aria-selected="true"]')||header.querySelector('button[data-tab]');
+ priorY=window.scrollY||0;
+ if(prior)prior.setAttribute('aria-selected','false');
+ tab.setAttribute('aria-selected','true');
+ document.body.classList.add('sl-reading');
  root.hidden=false;failed=false;scroll=0;filters=[0,0,0,0];
  const who=window.slCurrentUser?window.slCurrentUser():'';
  owner=who||'访客';storeKey='sl_papers_2026_v1:'+(who?'user:'+encodeURIComponent(who):'guest');
  try{data=volatile[storeKey]||JSON.parse(localStorage.getItem(storeKey)||'{}')}catch(e){data={};failed=true}
  if(!data||typeof data!=='object'||Array.isArray(data))data={};
- root.focus({preventScroll:true});
- document.body.querySelectorAll(':scope > header,:scope > main,:scope > #gate').forEach(el=>{if(!el.hasAttribute('inert')){el.setAttribute('inert','');el.dataset.slInert='1'}});
+ updateHeight();return true;
 }
 function route(){
  const m=location.hash.match(/^#papers(?:\/(\d+))?$/);
  if(!m){if(!root.hidden)exitShelf(false);return}
- begin();if(m[1]&&index.has(m[1]))openDoc(index.get(m[1]));else library()
+ if(!begin()){if(!framed)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){};return}
+ if(m[1]&&index.has(m[1]))openDoc(index.get(m[1]));else library()
 }
 function exitShelf(clear=true){
- if(clear&&!framed)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
- document.querySelectorAll('[data-sl-inert="1"]').forEach(el=>{el.removeAttribute('inert');delete el.dataset.slInert});
- root.hidden=true;root.innerHTML='';d=null;document.body.style.overflow=oldOverflow;
- if(returnFocus&&returnFocus.focus)returnFocus.focus({preventScroll:true})
+ if(root.hidden)return;
+ if(clear&&!framed&&location.hash.startsWith('#papers'))try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ root.hidden=true;root.innerHTML='';d=null;
+ document.body.classList.remove('sl-reading');
+ tab.setAttribute('aria-selected','false');
+ if(prior)prior.setAttribute('aria-selected','true');
+ toY(priorY);
 }
+tab.addEventListener('click',()=>{
+ if(!root.hidden){if(d)back();else toY(0);return}
+ if(!begin())return;
+ if(!framed)try{history.replaceState(null,'','#papers')}catch(e){}
+ library()
+});
+header.addEventListener('click',event=>{
+ if(root.hidden)return;
+ const target=event.target.closest('button[data-tab],#btnUser');
+ if(!target)return;
+ const mustEnter=gate&&!gate.hidden&&target.hasAttribute('data-tab');
+ exitShelf();
+ if(mustEnter){
+   event.stopPropagation();window.slPendingTab=target.getAttribute('data-tab');
+   const name=$('gName');if(name)name.focus()
+ }
+},true);
+window.addEventListener('resize',()=>{if(!root.hidden)updateHeight()});
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if(!root.hidden)updateHeight()}).observe(header);
 root.addEventListener('input',e=>{
  if(e.target.id!=='slText'||!d)return;
  const r=progress(d);r.a[q]=e.target.value;r.at=Date.now();save();
@@ -6684,7 +6738,7 @@ root.addEventListener('click',e=>{
  if(act==='open')return selectDoc(x);
  if(!d)return;
  const r=progress(d);
- if(act==='zoom'){const big=root.classList.toggle('sl-big');root.classList.remove('sl-collapse');b.textContent=big?'并排答题':'放大原卷';root.scrollTop=0;return}
+ if(act==='zoom'){const big=root.classList.toggle('sl-big');root.classList.remove('sl-collapse');b.textContent=big?'并排答题':'放大原卷';toY(0);return}
  if(act==='fold'){const fold=root.classList.toggle('sl-collapse');b.textContent=fold?'展开原卷':'收起原卷';return}
  if(act==='pg')return setPage(Math.min(d.pages,Math.max(1,viewPage+(+v))));
  if(act==='startPage')return setPage(+v);
@@ -6703,11 +6757,10 @@ root.addEventListener('click',e=>{
  if(showOnly&&!issues(r).includes(q))showOnly=false;
  save();draw();
 });
-if(framed){document.addEventListener('click',event=>{
- if(event.target.closest('a[href="#papers"]')){event.preventDefault();begin();library()}
-})}else window.addEventListener('hashchange',route);
-document.addEventListener('keydown',e=>{if(root.hidden)return;if(e.key==='Escape'){e.preventDefault();if(d)back();else exitShelf();return}
- if(e.key==='Tab'){const list=Array.from(root.querySelectorAll('button:enabled,a[href],select,textarea,iframe')).filter(x=>x.offsetWidth>0);if(!list.length)return;const first=list[0],last=list[list.length-1];if(e.shiftKey&&(document.activeElement===first||document.activeElement===root)){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+if(!framed)window.addEventListener('hashchange',route);
+document.addEventListener('keydown',e=>{
+ if(!root.hidden&&e.key==='Escape'){e.preventDefault();if(d)back();else{exitShelf();tab.focus({preventScroll:true})}}
+});
 route();
 })();
 

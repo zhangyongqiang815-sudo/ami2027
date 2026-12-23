@@ -137,10 +137,160 @@
   .foot a{color:var(--muted)}
 </style>
 <style>
-.sl-enter{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);color:var(--ink);border:1px solid var(--line2);border-radius:16px;padding:14px 18px;margin:0 0 14px;text-decoration:none;box-shadow:var(--shadow);line-height:1.5}
-.sl-enter strong{font-size:17px;letter-spacing:.03em}.sl-enter small{display:block;font-size:12px;color:var(--ink2);margin-top:3px}.sl-enter>span:last-child{display:block;text-align:center;border-radius:10px;padding:10px 14px;background:#175752;color:white;font-weight:600;white-space:nowrap;font-size:14px}
-.sl-gate{color:var(--brandInk);display:block;text-align:center;padding:10px;font-size:14px}
-</style>
+#slShelf{--s-bg:#f6f5ef;--s-panel:#fffefa;--s-ink:#142f32;--s-sub:#496361;--s-edge:#d5dfd9;--s-ac:#08655e;--s-soft:#deeee7;--s-red:#9e3d24;--s-rose:#ffe9de;--s-gold:#f4cb7a;--s-dark:#103b3e;--s-shadow:0 7px 22px #19363008;
+display:block;background:var(--s-bg);color:var(--s-ink);font:400 15px/1.56 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;word-break:normal;overflow-wrap:anywhere;isolation:isolate;color-scheme:light}
+html[data-theme=dark] #slShelf{--s-bg:#111f22;--s-panel:#1a2b2f;--s-ink:#eaf4ef;--s-sub:#b0c7c3;--s-edge:#375256;--s-ac:#91dfcc;--s-soft:#20413f;--s-red:#ffbd9c;--s-rose:#4e3026;--s-dark:#0b3639;color-scheme:dark}
+#slShelf [hidden],#slShelf[hidden]{display:none!important}#slShelf *{box-sizing:border-box;min-width:0}
+#slShelf :is(button,select,input,textarea,a){font:inherit;color:inherit}
+#slShelf :is(button,select,a){cursor:pointer;touch-action:manipulation;text-decoration:none}
+#slShelf :is(button,select,.sl-link){background:var(--s-panel);border:1px solid var(--s-edge);border-radius:10px;padding:8px 13px;min-height:42px;line-height:1.4;font-size:14px;font-weight:550;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:normal}
+#slShelf :is(button,select,.sl-link):hover{border-color:var(--s-ac);color:var(--s-ac)}
+#slShelf :is(button,.sl-link).pri,#slShelf [aria-pressed=true]{color:white;background:#10665e;border-color:#10665e}
+#slShelf .quiet{border:1px solid transparent;color:var(--s-ac);background:transparent;padding:6px 8px;min-height:38px}
+#slShelf :focus-visible{outline:3px solid #cd8c1c;outline-offset:3px}
+#slShelf button:disabled{opacity:.45;cursor:default}#slShelf h2,#slShelf h3,#slShelf p{padding:0;margin:0;line-height:1.5;letter-spacing:0}
+#slShelf .row{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+#slShelf .split{justify-content:space-between}
+#slShelf .wrapx{margin:auto;width:min(100% - 36px,1060px)}
+#slShelf .sl-small{font-size:13px;line-height:1.62;color:var(--s-sub)}
+#slShelf .stage{padding:22px 0 calc(60px + env(safe-area-inset-bottom))}
+#slShelf .banner{position:relative;isolation:isolate;overflow:hidden;border-radius:21px;padding:28px 32px;background:linear-gradient(115deg,#12393e,#125650);color:#fcfaf2}
+#slShelf .banner svg{position:absolute;width:260px;right:18px;top:50%;transform:translateY(-50%);z-index:-1}
+#slShelf .banner h2{font-size:clamp(27px,4vw,37px);line-height:1.32;letter-spacing:.035em;color:inherit;margin:7px 0 10px}
+#slShelf .banner p{font-size:14px;color:#e1f1e9;max-width:calc(100% - 240px)}
+#slShelf .eyebrow{font-size:12px;letter-spacing:.11em;color:#ffda92;font-weight:650}
+#slShelf .resume{background:#f6d38e;color:#133033;line-height:1.45;border:0;margin-top:18px;padding:10px 16px}
+#slShelf .controls{padding:16px 0;border-bottom:1px solid var(--s-edge)}
+#slShelf .subjs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+#slShelf .subjs button{border-radius:30px;padding:6px 15px;min-height:39px}
+#slShelf .filter{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+#slShelf .filter select{flex:0 1 auto;border-radius:8px;padding:8px 11px}
+#slShelf .filter #slClear{margin-left:auto}
+#slShelf .meter{color:var(--s-sub);font-size:13px;margin:17px 0 12px}
+#slShelf .meter b{color:var(--s-ink);font-size:17px}
+#slShelf .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#slShelf .book{border:1px solid var(--s-edge);background:var(--s-panel);padding:18px;border-radius:16px;box-shadow:var(--s-shadow);display:flex;flex-direction:column;gap:12px}
+#slShelf .book h3{font-size:18px;font-weight:690;color:var(--s-ink)}
+#slShelf .book .sl-small{font-size:13px}
+#slShelf .book .actions{margin-top:auto;gap:7px}
+#slShelf .book .actions>*{flex:1 1 auto}
+#slShelf .book .mark{min-height:36px;padding:4px 8px;color:var(--s-ac);font-size:13px;background:transparent;border-color:transparent}
+#slShelf .book .mark[aria-pressed=true]{color:var(--s-ink);background:var(--s-soft)}
+#slShelf .badge{font-size:12px;font-weight:650;letter-spacing:.025em;border-radius:6px;padding:3px 7px;background:var(--s-soft);color:var(--s-ac);white-space:nowrap}
+#slShelf .badge.sim{background:#f9ecd0;color:#735018}
+#slShelf .badge.sol{background:#e4e8fa;color:#394961}
+#slShelf .book .rule{height:4px;background:var(--s-edge);border-radius:5px;overflow:hidden}
+#slShelf .rule i{display:block;height:100%;background:var(--s-ac)}
+#slShelf .endnote{margin:22px 0 8px;font-size:13px;color:var(--s-sub)}
+#slShelf .endnote a,#slShelf a.inline{color:var(--s-ac);text-decoration:underline;text-underline-offset:3px}
+#slShelf .snote{border-radius:9px;color:var(--s-red);background:var(--s-rose);padding:12px 14px;font-size:14px;margin:10px 0}
+#slShelf .titlex h2{font-size:24px}
+#slShelf .titlex{margin:0 0 14px}
+#slShelf .sheet{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(320px,1fr);gap:16px;align-items:start}
+#slShelf .panelx{background:var(--s-panel);border-radius:15px;border:1px solid var(--s-edge);padding:17px;box-shadow:var(--s-shadow)}
+#slShelf .paper{padding:10px;position:sticky;top:var(--sl-sticky,145px)}
+#slShelf .paper iframe{border:0;width:100%;height:clamp(340px,63vh,830px);background:white;border-radius:7px;display:block;margin:9px 0}
+#slShelf .paper .sl-small{padding:5px 3px}
+#slShelf .answer select{width:100%;font-size:15px;margin:12px 0;display:block;text-overflow:ellipsis}
+#slShelf .gridn{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:5px;padding:9px 0}
+#slShelf .gridn button{min-height:37px;position:relative;padding:4px;border-radius:8px;font-size:14px}
+#slShelf .gridn button.ans{background:var(--s-soft);color:var(--s-ac)}
+#slShelf .gridn button.fail{color:var(--s-red);background:var(--s-rose)}
+#slShelf .gridn button.flagged:after{content:"";background:#de8c0b;width:7px;height:7px;position:absolute;top:2px;right:2px;border-radius:50%}
+#slShelf .gridn button[aria-current=true]{border-color:var(--s-ac);box-shadow:0 0 0 1.5px var(--s-ac);font-weight:800}
+#slShelf .answer .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+#slShelf .opts button{font-size:18px;min-height:47px}
+#slShelf .answer textarea{background:var(--s-bg);border:1px solid var(--s-edge);width:100%;min-height:82px;border-radius:8px;padding:10px;font-size:16px;resize:vertical;margin:9px 0 5px}
+#slShelf .qmeta{margin:6px 0 0}
+#slShelf .qmeta b{font-size:17px}
+#slShelf .check{padding:11px 12px;color:var(--s-ac);background:var(--s-soft);border-radius:8px;font-size:14px;margin:10px 0}
+#slShelf .check.err{color:var(--s-red);background:var(--s-rose)}
+#slShelf .edge{border-top:1px solid var(--s-edge);margin-top:12px;padding-top:12px}
+#slShelf .navi>*{flex:1 1 0}
+#slShelf .wide{width:100%}
+#slShelf .lite{margin:8px 0;font-size:13px;line-height:1.6;color:var(--s-sub)}
+#slShelf .gap{margin:12px 0}
+#slShelf .pen{font-size:13px;line-height:1.6;padding:10px 0 0}
+#slShelf .blank{grid-column:1/-1;text-align:center;padding:38px 12px}
+#slShelf .blank p{margin:8px 0 15px}
+@media(max-width:790px){
+#slShelf .sheet,#slShelf .list{grid-template-columns:1fr}
+#slShelf .sheet{gap:10px}
+#slShelf .paper{position:static}
+#slShelf .paper iframe{height:44vh;min-height:260px}
+#slShelf .banner svg{width:192px;right:-15px}
+#slShelf .banner p{max-width:calc(100% - 156px)}
+#slShelf .book{gap:10px}
+}
+@media(max-width:540px){
+#slShelf .wrapx{width:calc(100% - 24px)}
+#slShelf .stage{padding-top:12px}
+#slShelf .banner{border-radius:15px;padding:18px 15px}
+#slShelf .banner svg{width:116px;right:-9px;top:34px;transform:none}
+#slShelf .banner h2{font-size:23px;margin:5px 0 8px}
+#slShelf .banner p{font-size:12px;max-width:calc(100% - 77px)}
+#slShelf .eyebrow{font-size:11px}
+#slShelf .resume{margin-top:13px;font-size:13px;padding:8px 12px}
+#slShelf .subjs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#slShelf .subjs button{font-size:14px;padding:5px 0;min-height:39px}
+#slShelf .filter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#slShelf .filter select{padding:8px 2px;width:100%;font-size:14px}
+#slShelf .filter #slClear{display:none}
+#slShelf .book,#slShelf .answer{padding:14px}
+#slShelf .book h3{font-size:17px}
+#slShelf .book .actions>*{padding:8px 9px;min-height:42px}
+#slShelf .titlex h2{font-size:20px}
+#slShelf .paper :is(button,.sl-link){padding:8px 10px}
+#slShelf .titlex{margin-bottom:10px}
+#slShelf .meter{margin:12px 0 9px}
+#slShelf .gridn button{min-height:39px}
+#slShelf .answer select{font-size:16px}
+}
+@media(max-width:345px){#slShelf .banner svg{display:none}#slShelf .banner p{max-width:none}#slShelf .word{font-size:13px}#slShelf .idtag{max-width:21%}}
+
+#slShelf .sl-fold,#slShelf .sl-reset{display:none}
+@media(min-width:791px){
+#slShelf.sl-big .sheet{grid-template-columns:1fr}
+#slShelf.sl-big .paper{position:static}
+#slShelf.sl-big .paper iframe{height:78vh}
+}
+@media(max-width:790px){
+#slShelf .sl-zoom{display:none}
+#slShelf .sl-fold{display:inline-flex}
+#slShelf.sl-collapse .paper iframe,#slShelf.sl-collapse .paper .sl-small,#slShelf.sl-collapse .paper>.row>.row{display:none}
+#slShelf .paper .row{gap:5px}
+#slShelf .paper .row :is(button,.sl-link){padding:7px 10px;font-size:13px}
+}
+@media(max-width:540px){#slShelf .sl-reset{display:inline-flex}}
+body.sl-reading>main,body.sl-reading>#gate,body.sl-reading>main+div:not([id]),body.sl-reading>header .hRow .bar,body.sl-reading>header #prog{display:none!important}
+body.sl-reading>header .hRow:before{content:"拓展试卷 · 52 份";font-size:12px;line-height:1.6;color:var(--brandInk);font-weight:600;margin-right:auto}
+body.sl-reading{background:var(--bg);padding-bottom:0}
+#slShelf{--s-bg:var(--bg);--s-panel:var(--card);--s-ink:var(--ink);--s-sub:var(--ink2);--s-edge:var(--line);min-height:calc(100vh - var(--sl-sticky,145px));background:var(--bg)}
+#slShelf .stage{padding-top:14px}
+#slShelf .sl-crumb{margin-bottom:8px}
+#slShelf .sl-crumb .quiet{padding-left:0}
+#slShelf .banner{padding:23px 25px;border-radius:16px;background:linear-gradient(115deg,#16384b,#215a68)}
+#slShelf .banner h2{font-size:25px}
+#slShelf .banner svg{width:222px}
+#slShelf .banner .resume{margin-top:12px}
+#slShelf:not(:has(.sheet))>.wrapx{max-width:796px}
+nav.tabs button[data-sl-tab]{position:relative;border-color:var(--brand2);color:var(--brandInk);background:var(--brandSoft);font-weight:650}
+nav.tabs button[data-sl-tab][aria-selected=true]{background:var(--brand);border-color:var(--brand);color:white}
+nav.tabs button[data-sl-tab]:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+nav.tabs button[data-sl-tab] i{opacity:1}
+nav.tabs button[data-sl-tab] b{font-size:13px}
+@media(max-width:600px){
+ nav.tabs{gap:3px}
+ nav.tabs button{padding-inline:0;flex:1 1 0;min-width:0;min-height:41px}
+ #slShelf .banner{padding:15px}
+ #slShelf .banner h2{font-size:21px}
+ #slShelf .banner svg{width:110px;right:-4px;top:38%;transform:translateY(-50%)}
+ #slShelf .banner p{max-width:calc(100% - 82px);font-size:12px}
+ #slShelf .stage{padding-top:12px}
+}
+@media(max-width:345px){#slShelf .banner p{max-width:none}}
+
+.gateCard{max-height:94vh;overflow:auto}</style>
 <meta name="author" content="S LIN">
 </head>
 <body>
@@ -158,6 +308,7 @@
     <nav class="tabs" role="tablist">
       <button type="button" data-tab="today" aria-selected="true">今日</button>
       <button type="button" data-tab="practice" aria-selected="false">题库</button>
+      <button type="button" id="slTrialTab" data-sl-tab aria-controls="slShelf" aria-selected="false" aria-label="试卷" role="tab">试卷</button>
       <button type="button" data-tab="cards" aria-selected="false">复习卡</button>
       <button type="button" data-tab="wrong" aria-selected="false">错题本</button>
       <button type="button" data-tab="plan" aria-selected="false">计划</button>
@@ -168,7 +319,6 @@
 <main>
   <!-- ============ 今日 ============ -->
   <section class="tab on" id="tab-today">
-    <a class="sl-enter" href="study.html#papers"><span><strong>拓展试卷库 · 2022–2026</strong><small>大陆华侨港澳台联考 · 47 份试卷与 5 份解析</small></span><span>选卷练习 →</span></a>
     <div class="card">
       <div class="kpis">
         <div class="kpi"><div class="k">今日已做</div><div class="v" id="kToday">0 <small>题</small></div></div>
@@ -208,7 +358,6 @@
 
   <!-- ============ 题库 ============ -->
   <section class="tab" id="tab-practice">
-    <a class="sl-enter" href="study.html#papers"><span><strong>拓展试卷库 · 2022–2026</strong><small>大陆华侨港澳台联考 · 47 份试卷与 5 份解析</small></span><span>选卷练习 →</span></a>
     <div id="quizBox">
       <h2>按科目练</h2>
       <div class="subjGrid" id="subjGrid"></div>
@@ -1091,6 +1240,234 @@
     }
   }
 })();
+</script>
+<section id="slShelf" lang="zh-CN" role="tabpanel" aria-labelledby="slTrialTab" hidden></section>
+<script>
+/* S LIN · supplemental exam library. Public metadata only; the files stay at their source. */
+(function(){
+'use strict';
+const docs=[{"id":"1001","year":2026,"kind":"真题","s":"数学","pages":4,"src":"https://www.gathq.com/download/1001.html","pdf":"https://www.gathq.com/d/file/p/2026/09-27/2e8b2c0a0a519d67b1f12261d024ee3d.pdf","size":252,"n":19,"parts":[[1,10,"单选",2],[11,15,"填空",3],[16,19,"解答",3]],"start":[[1,2],[10,3],[18,4]],"keys":{"1":"C","2":"B","3":"D","4":"C","5":"C","6":"B","7":"B","8":"B","9":"A","10":"C"},"explain":{"1":"交集只留两个集合里都有的数。绝对值表示离 0 有多远。−1 和 1 离 0 恰好是 1，不满足“大于 1”，所以只剩 {−2, 2}。选 C。","2":"复数的模就是它在复平面上到原点的距离。分子 i 的模是 1，分母 1−i 的模是 √(1²＋(−1)²)＝√2。两者相除，1/√2＝√2/2。选 B。","3":"先求导，得 f′(x)＝a−1/(x−1)。在极值点 x＝2，导数为 0，所以 a＝1。当 1＜x＜2 时导数为负，x＞2 时为正，函数先降后升。极小值是 f(2)＝2−ln 1＝2。选 D。","4":"相邻两项相除，公比为 4÷2＝2。往前每步除以 2，往后每步乘以 2。六项相加得 1/2＋1＋2＋4＋8＋16＝63/2。选 C。","5":"看 x|x|。把 x 换成 −x，绝对值不变，整个式子变号，所以它是奇函数。负数越靠近 0，−x² 越大。过了 0，x² 继续增大，因此整个函数递增。选 C。","6":"圆心为 (3, 4)，半径为 3。相切时圆心到直线的距离等于半径，所以 |3k＋6|/√(k²＋1)＝3。两边除以 3 再平方，得 (k＋2)²＝k²＋1。消去 k²，得到 4k＝−3，即 k＝−3/4。选 B。","7":"把向量拆成固定的 (−√2, √2) 和转动的 (cos θ, sin θ)。前者长 √(2＋2)＝2，后者长 1。两者同向时总长度最大，为 2＋1＝3。选 B。","8":"题面没写每组人数。按随机平分成每组 5 人来算，甲占了一个位置，还剩 9 个位置供乙抽取。其中 4 个和甲同组，所以概率是 4/9。选 B。若分组规则不同，结果也可能不同。","9":"按卷面记法，把 2/3 和 a 看作两个对数的真数。底数 a＞1 时，同底对数递增，要求 2/3＞a，不可能。0＜a＜1 时，对数递减，比较真数要反向，得 2/3＜a。合起来是 2/3＜a＜1。选 A。","10":"焦点到原点的距离 c＝2√3，所以 c²＝12。双曲线有 a²＋b²＝c²，焦点到渐近线的距离为 bc/√(a²＋b²)＝b。因此 b＝2，b²＝4，再算 a²＝12−4＝8。两个分母依次是 8 和 4。选 C。"}},{"id":"1007","year":2026,"kind":"真题","s":"中文","pages":9,"src":"https://www.gathq.com/download/1007.html","pdf":"https://www.gathq.com/d/file/p/2026/12-04/a2c3deba5aa6516222f9464bf46285e1.pdf","size":1122,"n":22,"parts":[[1,5,"基础知识",1],[6,9,"信息类阅读",2],[10,13,"文学类阅读",4],[14,18,"文言文",7],[19,20,"诗歌鉴赏",8],[21,21,"名句默写",9],[22,22,"作文",9]],"start":[[1,1],[6,2],[10,4],[14,7],[19,8],[21,9]],"keys":{"1":"B","2":"C","3":"D","6":"A","7":"A","10":"B","11":"A","14":"ACG","15":"D","16":"B","17":"D","19":"D"}},{"id":"1009","year":2026,"kind":"真题","s":"英语","pages":11,"src":"https://www.gathq.com/download/1009.html","pdf":"https://www.gathq.com/d/file/p/2026/12-04/c80c9f1073c97d6621b575776d1d6a53.pdf","size":1055,"n":70,"parts":[[1,20,"听力（无音频）",1],[21,40,"完形填空",3],[41,50,"语法填空",4],[51,66,"阅读选择",5],[67,70,"阅读简答",9],[null,null,"概要写作",10],[null,null,"书面表达",11]],"start":[[1,1],[5,2],[15,3],[34,4],[45,5],[55,6],[59,7],[63,8],[67,9]],"keys":{"21":"C","22":"B","23":"D","24":"A","25":"C","26":"A","27":"B","28":"D","29":"A","30":"A","31":"B","32":"B","33":"D","34":"A","35":"B","36":"C","37":"D","38":"A","39":"D","40":"B","51":"A","52":"B","53":"D","54":"B","55":"C","56":"B","57":"D","58":"B","59":"C","60":"C","61":"A","62":"B","63":"C","64":"D","65":"D","66":"C"}},{"id":"1011","year":2026,"kind":"真题","s":"物理","pages":5,"src":"https://www.gathq.com/download/1011.html","pdf":"https://www.gathq.com/d/file/p/2026/12-04/787f4f51c789573a13304de1edfd1e27.pdf","size":1041,"n":19,"parts":[[1,13,"单选",1],[14,15,"实验",3],[16,19,"计算",4]],"start":[[1,1],[7,2],[12,3],[15,4],[17,5]],"keys":{"1":"D","2":"B","3":"C","4":"D","5":"A","6":"C","7":"D","8":"A","9":"B","10":"D","11":"C","12":"D","13":"A"}},{"id":"1013","year":2026,"kind":"真题","s":"化学","pages":8,"src":"https://www.gathq.com/download/1013.html","pdf":"https://www.gathq.com/d/file/p/2026/12-04/7b44fb53478c38ef23dea9a0523e5073.pdf","size":1537,"n":20,"parts":[[1,15,"单选",1],[16,20,"解答",4]],"start":[[1,1],[6,2],[11,3],[14,4],[17,5],[19,6],[20,7]],"keys":{"1":"A","2":"C","3":"A","4":"C","5":"B","6":"C","7":"D","8":"D","9":"A","11":"B","12":"C","13":"D","14":"D","15":"C"}},{"id":"961","year":2026,"kind":"一模","s":"数学","pages":4,"src":"https://www.gathq.com/download/961.html","pdf":"https://www.gathq.com/d/file/p/2026/07-13/eeecaeb2f984d7bbb9fd289f9d943003.pdf","size":224,"n":19,"parts":[[1,10,"单选",2],[11,15,"填空",3],[16,19,"解答",3]],"start":[[1,2],[9,3],[18,4]],"keys":{}},{"id":"960","year":2026,"kind":"一模","s":"中文","pages":13,"src":"https://www.gathq.com/download/960.html","pdf":"https://www.gathq.com/d/file/p/2026/07-13/6b4fc0adf0b433775654d8691f570f27.pdf","size":478,"n":22,"parts":[[1,5,"基础知识",2],[6,9,"信息类阅读",3],[10,13,"文学类阅读",5],[14,18,"文言文",8],[19,20,"诗歌鉴赏",10],[21,21,"名句默写",10],[22,22,"作文",10]],"start":[[1,2],[6,3],[10,5],[14,8],[19,10]],"keys":{}},{"id":"962","year":2026,"kind":"一模","s":"英语","pages":15,"src":"https://www.gathq.com/download/962.html","pdf":"https://www.gathq.com/d/file/p/2026/07-13/8ca3d2e54b1d96f46c38318d6b373176.pdf","size":277,"n":70,"parts":[[1,20,"听力（无音频）",2],[21,40,"完形填空",6],[41,50,"语法填空",8],[51,66,"阅读选择",8],[67,70,"阅读简答",13],[null,null,"概要写作",14],[null,null,"书面表达",15]],"start":[[1,2],[3,3],[9,4],[16,5],[21,6],[39,7],[41,8],[55,10],[59,11],[63,12],[67,13]],"keys":{}},{"id":"966","year":2026,"kind":"一模","s":"历史","pages":8,"src":"https://www.gathq.com/download/966.html","pdf":"https://www.gathq.com/d/file/p/2026/07-13/94ebddc53f5972cbf1133c3c9671d213.pdf","size":296,"n":25,"parts":[[1,20,"选择",2],[21,22,"材料分析",6],[23,25,"简答（三选二）",8]],"start":[[1,2],[6,3],[11,4],[16,5],[19,6],[22,7],[23,8]],"keys":{}},{"id":"965","year":2026,"kind":"一模","s":"地理","pages":10,"src":"https://www.gathq.com/download/965.html","pdf":"https://www.gathq.com/d/file/p/2026/07-13/327cb890733bc27376372c68c939d99e.pdf","size":2861,"n":23,"parts":[[1,20,"选择",2],[21,23,"综合",7]],"start":[[1,2],[6,3],[10,4],[12,5],[17,6],[19,7],[22,8]],"keys":{}},{"id":"963","year":2026,"kind":"一模","s":"物理","pages":11,"src":"https://www.gathq.com/download/963.html","pdf":"https://www.gathq.com/d/file/p/2026/07-13/63fa27fe18eb7f77c09800684ae91caa.pdf","size":1378,"n":19,"parts":[[1,13,"单选",2],[14,15,"实验",7],[16,19,"计算",8]],"start":[[1,2],[5,3],[7,4],[9,5],[12,6],[14,7],[15,8],[17,9]],"keys":{}},{"id":"964","year":2026,"kind":"一模","s":"化学","pages":11,"src":"https://www.gathq.com/download/964.html","pdf":"https://www.gathq.com/d/file/p/2026/07-13/3cee3a7b9e9d2d3757ec9316fdbe530f.pdf","size":1628,"n":20,"parts":[[1,15,"单选",2],[16,20,"解答",6]],"start":[[1,2],[7,3],[9,4],[13,5],[16,6],[18,7],[19,8],[20,9]],"keys":{}},{"id":"969","year":2026,"kind":"二模","s":"数学","pages":5,"src":"https://www.gathq.com/download/969.html","pdf":"https://www.gathq.com/d/file/p/2026/07-13/f7857f7044d631c6f211f800039def80.pdf","size":342,"n":19,"parts":[[1,10,"单选",2],[11,15,"填空",3],[16,19,"解答",3]],"start":[[1,2],[8,3],[17,4],[19,5]],"keys":{}},{"id":"967","year":2026,"kind":"二模","s":"中文","pages":13,"src":"https://www.gathq.com/download/967.html","pdf":"https://www.gathq.com/d/file/p/2026/07-13/02661d7e552bd14ab8a99b733064bcf9.pdf","size":436,"n":22,"parts":[[1,5,"基础知识",2],[6,9,"信息类阅读",3],[10,13,"文学类阅读",5],[14,18,"文言文",8],[19,20,"诗歌鉴赏",10],[21,21,"默写（原卷标22）",10],[22,22,"作文",10]],"start":[[1,2],[6,3],[10,5],[14,8],[19,10]],"keys":{}},{"id":"968","year":2026,"kind":"二模","s":"英语","pages":16,"src":"https://www.gathq.com/download/968.html","pdf":"https://www.gathq.com/d/file/p/2026/07-13/f267c0f5747070c3a56739724bc41941.pdf","size":258,"n":70,"parts":[[1,20,"听力（无音频）",2],[21,40,"完形填空",5],[41,50,"语法填空",7],[51,66,"阅读选择",7],[67,70,"阅读简答",13],[null,null,"概要写作",14],[null,null,"书面表达",15]],"start":[[1,2],[3,3],[10,4],[18,5],[33,6],[41,7],[55,9],[59,10],[63,12],[67,13]],"keys":{}},{"id":"973","year":2026,"kind":"二模","s":"历史","pages":8,"src":"https://www.gathq.com/download/973.html","pdf":"https://www.gathq.com/d/file/p/2026/07-13/1c9b854e5bfaf0ea65b3524df79d36e9.pdf","size":337,"n":25,"parts":[[1,20,"选择",2],[21,22,"材料分析",6],[23,25,"简答（三选二）",7]],"start":[[1,2],[5,3],[10,4],[14,5],[19,6],[22,7],[25,8]],"keys":{}},{"id":"972","year":2026,"kind":"二模","s":"地理","pages":10,"src":"https://www.gathq.com/download/972.html","pdf":"https://www.gathq.com/d/file/p/2026/07-13/ee0c621b3125d21fc7d5b67eb55b37d3.pdf","size":2774,"n":23,"parts":[[1,20,"选择",2],[21,23,"综合",8]],"start":[[1,2],[6,3],[10,4],[14,5],[17,6],[19,7],[21,8],[23,9]],"keys":{}},{"id":"970","year":2026,"kind":"二模","s":"物理","pages":11,"src":"https://www.gathq.com/download/970.html","pdf":"https://www.gathq.com/d/file/p/2026/07-13/b09a979f06c981d35740be2e68d8969e.pdf","size":3467,"n":19,"parts":[[1,13,"单选",2],[14,15,"实验",7],[16,19,"计算",8]],"start":[[1,2],[4,3],[7,4],[9,5],[12,6],[14,7],[15,8],[17,9],[19,10]],"keys":{}},{"id":"971","year":2026,"kind":"二模","s":"化学","pages":13,"src":"https://www.gathq.com/download/971.html","pdf":"https://www.gathq.com/d/file/p/2026/07-13/5ac0fcd82bb61d1089b4846ca43e42c9.pdf","size":857,"n":20,"parts":[[1,15,"单选",2],[16,20,"解答",7]],"start":[[1,2],[6,3],[9,4],[11,5],[14,6],[16,7],[17,8],[18,9],[19,10],[20,11]],"keys":{}},{"id":"1002","year":2026,"kind":"解析","s":"数学","pages":10,"src":"https://www.gathq.com/download/1002.html","pdf":"https://www.gathq.com/d/file/p/2026/09-27/b3e40e2562bbadba7f480925a2fa38cc.pdf","size":201},{"id":"1008","year":2026,"kind":"解析","s":"中文","pages":7,"src":"https://www.gathq.com/download/1008.html","pdf":"https://www.gathq.com/d/file/p/2026/12-04/761400c857d0c3fb0ff65f4448cb15da.pdf","size":1067},{"id":"1010","year":2026,"kind":"解析","s":"英语","pages":8,"src":"https://www.gathq.com/download/1010.html","pdf":"https://www.gathq.com/d/file/p/2026/12-04/2a45130702001720fbb63a096533afdd.pdf","size":810},{"id":"1012","year":2026,"kind":"解析","s":"物理","pages":5,"src":"https://www.gathq.com/download/1012.html","pdf":"https://www.gathq.com/d/file/p/2026/12-04/3858769ffc4ab7d650da9507b9c8e616.pdf","size":620},{"id":"1014","year":2026,"kind":"解析","s":"化学","pages":7,"src":"https://www.gathq.com/download/1014.html","pdf":"https://www.gathq.com/d/file/p/2026/12-04/c363a5d6d993ac273ee1f0365efb08ca.pdf","size":784},{"id":"922","year":2025,"kind":"真题","s":"数学","pages":4,"src":"https://www.gathq.com/download/922.html","pdf":"https://www.gathq.com/d/file/p/2026/04-16/e9682cdfa754362ee181f7278b578b29.pdf","size":181,"n":22,"parts":[[1,12,"单选",2],[13,18,"填空",3],[19,22,"解答",4]],"start":[[1,2],[7,3],[17,4]],"keys":{}},{"id":"921","year":2025,"kind":"真题","s":"中文","pages":8,"src":"https://www.gathq.com/download/921.html","pdf":"https://www.gathq.com/d/file/p/2026/04-16/8129fb635c4fd38f3c61126d20deb711.pdf","size":553,"n":25,"parts":[[1,10,"基础知识",2],[11,14,"白话文一",4],[15,18,"文言文",5],[19,20,"翻译与默写",6],[21,24,"白话文二",7],[25,25,"写作",8]],"start":[[1,2],[5,3],[11,5],[15,6],[20,7],[21,8]],"keys":{}},{"id":"920","year":2025,"kind":"真题","s":"英语","pages":12,"src":"https://www.gathq.com/download/920.html","pdf":"https://www.gathq.com/d/file/p/2026/04-16/d6b5ac6ef613ddb043daa6fbe348e1d8.pdf","size":632,"n":75,"parts":[[1,20,"听力题面",2],[21,35,"单项填空",4],[36,55,"完形填空",5],[56,75,"阅读理解",6],[null,null,"书面表达",12]],"start":[[1,2],[4,3],[16,4],[28,5],[36,6],[56,7],[60,8],[66,9],[71,10],[72,11]],"keys":{}},{"id":"924","year":2025,"kind":"真题","s":"历史","pages":7,"src":"https://www.gathq.com/download/924.html","pdf":"https://www.gathq.com/d/file/p/2026/04-16/a09de619702adca1b35100390a0129ae.pdf","size":689,"n":25,"parts":[[1,20,"单选",2],[21,22,"材料解析",5],[23,25,"问答三选二",7]],"start":[[1,2],[7,3],[13,4],[20,5],[22,6],[23,7]],"keys":{}},{"id":"923","year":2025,"kind":"真题","s":"地理","pages":8,"src":"https://www.gathq.com/download/923.html","pdf":"https://www.gathq.com/d/file/p/2026/04-16/acad03156cd07e6a36b566a87e9a6a64.pdf","size":1313,"n":27,"parts":[[1,20,"单选",2],[21,25,"简答",6],[26,27,"综合分析",7]],"start":[[1,2],[4,3],[8,4],[14,5],[21,6],[26,7],[27,8]],"keys":{}},{"id":"925","year":2025,"kind":"真题","s":"物理","pages":8,"src":"https://www.gathq.com/download/925.html","pdf":"https://www.gathq.com/d/file/p/2026/04-16/158303ff585f6dac7b76adf5aef80086.pdf","size":508,"n":19,"parts":[[1,13,"单选",2],[14,15,"实验",5],[16,19,"计算",6]],"start":[[1,2],[4,3],[9,4],[14,5],[16,6],[17,7],[19,8]],"keys":{}},{"id":"926","year":2025,"kind":"真题","s":"化学","pages":8,"src":"https://www.gathq.com/download/926.html","pdf":"https://www.gathq.com/d/file/p/2026/04-16/c7223c1ad2d97e582ec605e0a49dc57f.pdf","size":446,"n":21,"parts":[[1,15,"单选",2],[16,20,"解答",5],[21,21,"计算",8]],"start":[[1,2],[8,3],[12,4],[16,5],[18,6],[19,7],[21,8]],"keys":{}},{"id":"836","year":2024,"kind":"真题","s":"数学","pages":4,"src":"https://www.gathq.com/download/836.html","pdf":"https://www.gathq.com/d/file/p/2025/12-19/7f1ce1ef7b951147a8f0e9309200f434.pdf","size":890,"n":22,"parts":[[1,12,"单选",2],[13,18,"填空",3],[19,22,"解答",4]],"start":[[1,2],[8,3],[19,4]],"keys":{}},{"id":"834","year":2024,"kind":"真题","s":"中文","pages":10,"src":"https://www.gathq.com/download/834.html","pdf":"https://www.gathq.com/d/file/p/2025/12-19/cd237754eb99cd3edcce00fac0139556.pdf","size":3051,"n":25,"parts":[[1,10,"基础知识",2],[11,14,"白话文一",5],[15,18,"文言文",7],[19,20,"翻译与默写",8],[21,24,"白话文二",8],[25,25,"写作",10]],"start":[[1,2],[3,3],[7,4],[11,6],[15,7],[18,8],[21,10]],"keys":{}},{"id":"835","year":2024,"kind":"真题","s":"英语","pages":14,"src":"https://www.gathq.com/download/835.html","pdf":"https://www.gathq.com/d/file/p/2025/12-19/087098f9e920da565674d6b1459219ac.pdf","size":6362,"n":75,"parts":[[1,20,"听力题面",2],[21,35,"单项填空",5],[36,55,"完形填空",6],[56,75,"阅读理解",7],[null,null,"书面表达",14]],"start":[[1,2],[3,3],[11,4],[21,5],[32,6],[36,7],[56,8],[60,9],[64,10],[66,11],[69,12],[73,13]],"keys":{}},{"id":"838","year":2024,"kind":"真题","s":"历史","pages":6,"src":"https://www.gathq.com/download/838.html","pdf":"https://www.gathq.com/d/file/p/2025/12-19/ea5701dfe0c3b6bb8c2f940704a9a510.pdf","size":1984,"n":25,"parts":[[1,20,"单选",2],[21,22,"材料解析",5],[23,25,"问答三选二",6]],"start":[[1,2],[5,3],[13,4],[21,5],[23,6]],"keys":{}},{"id":"837","year":2024,"kind":"真题","s":"地理","pages":9,"src":"https://www.gathq.com/download/837.html","pdf":"https://www.gathq.com/d/file/p/2025/12-19/dcee507aa8f3a5896e0236a7080406b6.pdf","size":3500,"n":27,"parts":[[1,20,"单选",2],[21,25,"简答",7],[26,27,"综合分析",8]],"start":[[1,2],[4,3],[9,4],[14,5],[18,6],[21,7],[26,8],[27,9]],"keys":{}},{"id":"839","year":2024,"kind":"真题","s":"物理","pages":7,"src":"https://www.gathq.com/download/839.html","pdf":"https://www.gathq.com/d/file/p/2025/12-19/6f29902908fbfc294ec3714b2f665b57.pdf","size":3183,"n":19,"parts":[[1,13,"单选",2],[14,15,"实验",5],[16,19,"计算",6]],"start":[[1,2],[5,3],[9,4],[14,5],[16,6],[17,7]],"keys":{}},{"id":"840","year":2024,"kind":"真题","s":"化学","pages":8,"src":"https://www.gathq.com/download/840.html","pdf":"https://www.gathq.com/d/file/p/2025/12-19/6517af7de9d8fabec508df270e9754d8.pdf","size":3523,"n":21,"parts":[[1,15,"单选",2],[16,20,"解答",5],[21,21,"计算",8]],"start":[[1,2],[8,3],[11,4],[15,5],[17,6],[19,7],[20,8]],"keys":{}},{"id":"829","year":2023,"kind":"真题","s":"数学","pages":3,"src":"https://www.gathq.com/download/829.html","pdf":"https://www.gathq.com/d/file/p/2025/12-19/f0aa7a37ae988c04da83ecc20a0a6a99.pdf","size":451,"n":22,"parts":[[1,12,"单选",1],[13,18,"填空",2],[19,22,"解答",3]],"start":[[1,1],[8,2],[19,3]],"keys":{}},{"id":"827","year":2023,"kind":"真题","s":"中文","pages":10,"src":"https://www.gathq.com/download/827.html","pdf":"https://www.gathq.com/d/file/p/2025/12-19/f1b01d35bc823dfc3c0b8492693f2332.pdf","size":2567,"n":25,"parts":[[1,10,"基础知识",1],[11,14,"白话文一",4],[15,18,"文言文",7],[19,20,"翻译与默写",8],[21,24,"白话文二",8],[25,25,"写作",10]],"start":[[1,1],[3,2],[6,3],[9,4],[11,6],[15,7],[17,8],[21,10]],"keys":{}},{"id":"828","year":2023,"kind":"真题","s":"英语","pages":13,"src":"https://www.gathq.com/download/828.html","pdf":"https://www.gathq.com/d/file/p/2025/12-19/07b6490f92838a9c156c88a4286c66d8.pdf","size":3038,"n":75,"parts":[[1,20,"听力题面",1],[21,35,"单项填空",4],[36,55,"完形填空",5],[56,75,"阅读理解",6],[null,null,"书面表达",13]],"start":[[1,1],[3,2],[11,3],[21,4],[33,5],[36,6],[56,7],[60,8],[61,9],[65,10],[69,11],[73,12]],"keys":{}},{"id":"831","year":2023,"kind":"真题","s":"历史","pages":5,"src":"https://www.gathq.com/download/831.html","pdf":"https://www.gathq.com/d/file/p/2025/12-19/c8309c93cdd9b1be3dafd417b7d6fe24.pdf","size":1094,"n":25,"parts":[[1,20,"单选",1],[21,22,"材料解析",4],[23,25,"问答三选二",5]],"start":[[1,1],[6,2],[12,3],[19,4],[22,5]],"keys":{}},{"id":"830","year":2023,"kind":"真题","s":"地理","pages":8,"src":"https://www.gathq.com/download/830.html","pdf":"https://www.gathq.com/d/file/p/2025/12-19/3580582de8c7ac76a21f32bfbcbd8f6b.pdf","size":1675,"n":27,"parts":[[1,20,"单选",1],[21,25,"简答",6],[26,27,"综合分析",7]],"start":[[1,1],[4,2],[7,3],[13,4],[17,5],[21,6],[25,7],[27,8]],"keys":{}},{"id":"832","year":2023,"kind":"真题","s":"物理","pages":6,"src":"https://www.gathq.com/download/832.html","pdf":"https://www.gathq.com/d/file/p/2025/12-19/f1f74f4bfe2d289c82b0714b0c4be53b.pdf","size":1356,"n":19,"parts":[[1,13,"单选",1],[14,15,"实验",4],[16,19,"计算",5]],"start":[[1,1],[5,2],[9,3],[14,4],[16,5],[18,6]],"keys":{}},{"id":"833","year":2023,"kind":"真题","s":"化学","pages":6,"src":"https://www.gathq.com/download/833.html","pdf":"https://www.gathq.com/d/file/p/2025/12-19/6cf8bcd7f5224879921422c673f79d5d.pdf","size":1262,"n":21,"parts":[[1,15,"单选",1],[16,20,"解答",4],[21,21,"计算",6]],"start":[[1,1],[7,2],[12,3],[16,4],[18,5],[20,6]],"keys":{}},{"id":"824","year":2022,"kind":"真题","s":"数学","pages":4,"src":"https://www.gathq.com/download/824.html","pdf":"https://www.gathq.com/d/file/p/2025/12-19/386b5cf16aa578039950175ab43bd070.pdf","size":521,"n":22,"parts":[[1,12,"单选",2],[13,18,"填空",3],[19,22,"解答",4]],"start":[[1,2],[8,3],[19,4]],"keys":{}},{"id":"823","year":2022,"kind":"真题","s":"中文","pages":10,"src":"https://www.gathq.com/download/823.html","pdf":"https://www.gathq.com/d/file/p/2025/12-19/c680a4bf8cdf83c2224dbbfabb0e5644.pdf","size":2131,"n":25,"parts":[[1,10,"基础知识",2],[11,14,"白话文一",5],[15,18,"文言文",7],[19,20,"翻译与默写",8],[21,24,"白话文二",9],[25,25,"写作",10]],"start":[[1,2],[3,3],[6,4],[10,5],[11,6],[13,7],[15,8],[20,9],[21,10]],"keys":{}},{"id":"825","year":2022,"kind":"真题","s":"英语","pages":16,"src":"https://www.gathq.com/download/825.html","pdf":"https://www.gathq.com/d/file/p/2025/12-19/1363f045481733f502000501c747b16f.pdf","size":3083,"n":90,"parts":[[1,20,"听力题面",2],[21,35,"单项填空",5],[36,55,"完形填空",6],[56,75,"阅读理解",7],[76,90,"短文改错",15],[null,null,"书面表达",14]],"start":[[1,2],[3,3],[11,4],[21,5],[32,6],[36,7],[56,8],[60,9],[64,10],[67,11],[70,12],[72,13],[76,15]],"keys":{}},{"id":"822","year":2022,"kind":"真题","s":"历史","pages":6,"src":"https://www.gathq.com/download/822.html","pdf":"https://www.gathq.com/d/file/p/2025/12-19/6591875b65c3b6c1691eaaabf9aaa4e0.pdf","size":1076,"n":25,"parts":[[1,20,"单选",2],[21,22,"材料解析",5],[23,25,"问答三选二",6]],"start":[[1,2],[6,3],[13,4],[18,5],[22,6]],"keys":{}},{"id":"821","year":2022,"kind":"真题","s":"地理","pages":9,"src":"https://www.gathq.com/download/821.html","pdf":"https://www.gathq.com/d/file/p/2025/12-19/f704b426749a817a9e5bde8b34a5269b.pdf","size":1299,"n":27,"parts":[[1,20,"单选",2],[21,25,"简答",7],[26,27,"综合分析",9]],"start":[[1,2],[4,3],[8,4],[13,5],[18,6],[21,7],[23,8],[26,9]],"keys":{}},{"id":"826","year":2022,"kind":"真题","s":"物理","pages":6,"src":"https://www.gathq.com/download/826.html","pdf":"https://www.gathq.com/d/file/p/2025/12-19/14525cc5e4d0e316f8465c03588c5d28.pdf","size":1029,"n":19,"parts":[[1,13,"单选",2],[14,15,"实验",5],[16,19,"计算",6]],"start":[[1,2],[5,3],[10,4],[14,5],[16,6]],"keys":{}},{"id":"820","year":2022,"kind":"真题","s":"化学","pages":7,"src":"https://www.gathq.com/download/820.html","pdf":"https://www.gathq.com/d/file/p/2025/12-18/b7d450a872f8a8cf35dd73b8f9cc513a.pdf","size":1188,"n":21,"parts":[[1,15,"单选",2],[16,20,"解答",4],[21,21,"计算",7]],"start":[[1,2],[7,3],[14,4],[17,5],[18,6],[20,7]],"keys":{}}];
+const index=new Map(docs.map(x=>[x.id,x]));
+const root=document.getElementById('slShelf');
+const $=id=>document.getElementById(id);
+const tab=document.querySelector('nav.tabs [data-sl-tab]');
+const header=document.querySelector('body>header');
+const toY=y=>window.scrollTo(0,y);
+const updateHeight=()=>{root.style.setProperty('--sl-sticky',header.offsetHeight+10+'px')};
+const gate=$('gate');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const external=(url,label,cls='sl-link')=>'<a class="'+cls+'" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" href="'+esc(url)+'">'+label+'</a>';
+const btn=(job,key,label,cls='',attr='')=>'<button type="button" class="'+cls+'" data-sl="'+job+'" data-v="'+esc(key)+'" '+attr+'>'+label+'</button>';
+const sel=(k,label,items,active)=>'<select aria-label="'+label+'" data-filter="'+k+'">'+items.map((it,i)=>'<option value="'+i+'"'+(Number(active)===i?' selected':'')+'>'+it+'</option>').join('')+'</select>';
+const subs=['全科','数学','中文','英语','历史','地理','物理','化学'],years=['全部年份',2026,2025,2024,2023,2022],kinds=['全部卷别','真题','一模','二模','解析'],stats=['全部进度','已收藏','练习中','待复习','未开始','已完成'];
+const title=d=>d.year+' '+d.s+' · '+d.kind;
+const qName=q=>q>0?'第 '+q+' 题':'写作';
+const count=o=>Object.values(o||{}).filter(Boolean).length;
+const empty=()=>({a:{},f:{},c:{},q:0,fav:false,done:false});
+const framed=window.self!==window.top;
+let filters=[0,0,0,0],d=null,q=1,data={},scroll=0,storeKey='',owner='',failed=false,prior=null,priorY=0,viewPage=1,showOnly=false;
+const volatile={};
+const partFor=(x,no)=>x.parts.find((p,i)=>p[0]===null?no===-i-1:(no>=p[0]&&no<=p[1]));
+const sequence=x=>Array.from({length:x.n},(_,i)=>i+1).concat(x.parts.flatMap((p,i)=>p[0]===null?[-i-1]:[]));
+function pageFor(x,no){const part=partFor(x,no);if(no<0)return part[3];let p=part[3];for(const [first,pg] of x.start){if(first>no)break;p=pg}return p}
+const progress=x=>data[x.id]||(data[x.id]=empty());
+const issues=x=>Object.keys(x.f).filter(k=>x.f[k]||false).map(Number).concat(Object.keys(x.c).filter(k=>x.c[k]===-1&&!x.f[k]).map(Number));
+const solution=x=>docs.find(v=>v.s===x.s&&v.year===x.year&&v.kind==='解析'&&x.kind==='真题');
+const original=x=>docs.find(v=>v.s===x.s&&v.year===x.year&&v.kind==='真题');
+const save=()=>{volatile[storeKey]=data;try{localStorage.setItem(storeKey,JSON.stringify(data));failed=false}catch(e){failed=true}if($('slWarn'))$('slWarn').hidden=!failed};
+const note='原卷和解析由景于行联考网提供，点开时从原站加载。试卷属于大陆华侨港澳台联考，仅供台湾海外联招补充练习。';
+const icon='<svg viewBox="0 0 260 168" aria-hidden="true" fill="none"><circle cx="133" cy="82" r="80" fill="#90d3bd" opacity=".12"/><circle cx="133" cy="82" r="69" stroke="#f6d486" stroke-dasharray="1 6"/><path d="M39 109h18m-9-9v18m150-94h12m-6-6v12" stroke="#e6c581" stroke-width="2"/><g transform="rotate(-13 120 95)"><rect x="82" y="23" width="90" height="120" rx="6" fill="#80bdb2" stroke="#0b4846" stroke-width="2"/><path d="M94 42h50" stroke="#e7f1df" stroke-width="4"/></g><g transform="rotate(8 140 86)"><rect x="100" y="24" width="90" height="122" rx="6" fill="#fbf2d8" stroke="#0b4846" stroke-width="2"/><path d="M112 42h36" stroke="#194f52" stroke-width="6"/><path d="M112 52h61m-61 9h53m-53 48h66m-66 9h59m-59 9h22" stroke="#95aca1" stroke-width="3"/><path d="M114 96l17-24 19 24z" stroke="#1b635c" stroke-width="2.5"/><circle cx="158" cy="85" r="12" stroke="#c78e39" stroke-width="2.5"/></g><g transform="rotate(32 200 90)"><rect x="194" y="39" width="11" height="83" fill="#efbb5b" rx="3"/><path d="M194 122h11l-5.5 15z" fill="#f7e6c0"/><path d="M194 50h11" stroke="#265959" stroke-width="4"/></g></svg>';
+function shell(inner){
+ const top=d?'<div class="row split sl-crumb">'+btn('back','','← 试卷列表','quiet')+'<span class="sl-small">'+esc(owner)+' · 本机保存</span></div>':'';
+ root.innerHTML='<div class="wrapx stage">'+top+'<div id="slWarn" class="snote" role="alert" '+(failed?'':'hidden')+'>浏览器未能保存进度。关闭页面后，本次练习可能丢失。</div>'+inner+'</div>';
+}
+function filtered(){return docs.filter(x=>{
+ const f=filters,r=progress(x);
+ return (!f[0]||subs[f[0]]===x.s)&&(!f[1]||years[f[1]]===x.year)&&(!f[2]||kinds[f[2]]===x.kind)&&[true,r.fav,r.q&&!r.done,issues(r).length,!r.q&&!r.done,r.done][f[3]];
+})}
+function card(x){
+ const r=progress(x),sol=solution(x),read=x.kind==='解析',total=read?0:sequence(x).length,marked=issues(r).length,yes=count(r.a),auto=Object.keys(x.keys||{}).length;
+ return '<article class="book" data-id="'+x.id+'"><div class="row split"><div class="row"><h3>'+x.year+' 年 '+x.s+'</h3><span class="badge '+(read?'sol':x.kind==='真题'?'':'sim')+'">'+x.kind+'</span></div>'+
+ btn('fav',x.id,r.fav?'★ 已收藏':'☆ 收藏','mark','aria-pressed="'+!!r.fav+'" aria-label="'+title(x)+' '+(r.fav?'取消收藏':'收藏')+'"')+'</div><div class="sl-small">'+x.pages+' 页 · '+(read?'配套答案与解析':x.n+' 道编号题'+(total>x.n?' ＋ 写作':'')+' · '+(auto?auto+' 题可核对':'自行核对'))+(marked?' · '+marked+' 题待复习':'')+'</div>'+
+ (r.done?'<div class="sl-small">✓ 已完成</div>':yes?'<div class="sl-small">已记录 '+yes+' / '+total+'</div><div class="rule"><i style="width:'+Math.min(100,yes*100/total)+'%"></i></div>':'')+
+ '<div class="row actions">'+btn('open',x.id,read?'看解析':r.q?'继续练习':'开始练习','pri')+external(x.pdf,read?'解析 PDF ↗':'原卷 PDF ↗')+(sol?btn('open',sol.id,'看解析'):'')+'</div></article>';
+}
+function refreshList(){
+ const set=filtered();
+ $('slTally').innerHTML='<b>'+set.length+'</b> / 52 份　·　'+(filters.some(Boolean)?'筛选结果':'33 份真题、14 份模拟、5 份解析');
+ $('slBooks').innerHTML=set.length?set.map(card).join(''):'<div class="blank panelx"><h3>没有符合条件的资料</h3><p class="sl-small">可以换一个科目、年份或进度。</p>'+btn('clear','','查看全部资料','pri')+'</div>';
+}
+function library(){
+ root.classList.remove('sl-big','sl-collapse');d=null;showOnly=false;
+ const recent=docs.filter(x=>x.n&&progress(x).q&&!progress(x).done).sort((a,b)=>progress(b).at-progress(a).at)[0];
+ shell('<div class="banner">'+icon+'<div class="eyebrow">2022 — 2026　/　拓展练习</div><h2>华侨港澳台联考</h2><p>拓展试卷单独记录，成绩不计入原题库和台湾海外联招模考。</p>'+
+ btn('open',recent?recent.id:'1001',recent?'继续 '+title(recent)+'　→':'先练 2026 数学真题　→','resume')+'</div>'+
+ '<div class="controls"><div class="subjs">'+subs.map((s,i)=>btn('subject',i,s,'','aria-pressed="'+(filters[0]===i)+'"')).join('')+'</div>'+
+ '<div class="filter">'+sel(1,'年份',years,filters[1])+sel(2,'卷别',kinds,filters[2])+sel(3,'进度',stats,filters[3])+'<button type="button" id="slClear" class="quiet" data-sl="clear">重置筛选</button></div></div>'+
+ '<div class="meter row split"><span id="slTally" role="status"></span>'+btn('clear','','看全部','quiet sl-reset')+'</div><div class="list" id="slBooks"></div>'+
+ '<div class="endnote">'+note+' '+external('https://www.gathq.com/download/','查看来源 ↗','inline')+'<br>收藏、答案和标记只保存在当前浏览器，独立于站内模考。制作人 S LIN　'+btn('close','','返回上一栏','quiet')+'</div>');
+ refreshList();toY(scroll);
+}
+function setPage(pg,force=false){
+ const src=d.pdf+'#page='+pg+'&view=FitH&navpanes=0';
+ const frame=$('slFrame');
+ if(force||frame.getAttribute('src')!==src){frame.setAttribute('src',src)}
+ viewPage=pg;
+ $('slPDF').href=src;$('slPDF').textContent='打开第 '+pg+' 页 ↗';
+ $('slPage').textContent=pg+' / '+d.pages;
+ $('slPrevPg').disabled=pg===1;$('slNextPg').disabled=pg===d.pages;
+}
+function openDoc(x){
+ root.classList.remove('sl-big','sl-collapse');
+ if(!d)scroll=window.scrollY||0;
+ d=x;showOnly=false;const r=progress(d),sol=solution(d),read=!d.n;
+ q=read?1:sequence(d).includes(r.q)?r.q:d.s==='英语'?21:1;
+ r.q=q;r.at=Date.now();save();
+ const pair=read?original(d):sol;
+ shell('<div class="row split titlex"><h2>'+title(d)+'</h2><div class="row">'+(pair?btn('open',pair.id,read?'配套真题':'配套解析','quiet'):'')+external(d.src,'来源 ↗','inline')+'</div></div>'+
+ '<div class="sheet"><div class="paper panelx"><div class="row split"><div class="row"><button type="button" data-sl="pg" data-v="-1" aria-label="上一页" id="slPrevPg">‹</button><span class="sl-small" id="slPage"></span><button type="button" data-sl="pg" data-v="1" aria-label="下一页" id="slNextPg">›</button></div>'+btn('zoom','','放大原卷','sl-zoom')+btn('fold','','收起原卷','sl-fold')+'<a class="sl-link pri" id="slPDF" target="_blank" rel="noreferrer noopener">打开 PDF ↗</a></div>'+
+ '<iframe id="slFrame" referrerpolicy="no-referrer" title="'+title(d)+' 原始 PDF"></iframe><div class="sl-small">预览空白或页码未跳转时，点上方页码链接，在 PDF 内翻页。'+external(d.pdf,'完整文件 ↗','inline')+' · '+(d.size>1024?(d.size/1024).toFixed(1)+' MB':d.size+' KB')+'</div></div>'+
+ '<div class="answer panelx" id="slAnswer"></div></div><p class="endnote">'+note+'</p>');
+ if(read){$('slAnswer').innerHTML='<h3>先做题，再对答案</h3><p class="lite">这份解析由原站整理。核对后，可回到配套真题标记要复习的题目。</p>'+btn('open',pair.id,'去做 '+title(pair),'pri wide')+'<div class="gap" id="slDone"></div>';drawDone();setPage(1)}
+ else{draw(true)}
+ toY(0);
+}
+function drawDone(){$('slDone').innerHTML=btn('finish','',progress(d).done?'✓ 已完成 · 重新打开':'标为已完成','wide')}
+function draw(move=false){
+ const r=progress(d),part=partFor(d,q),ans=r.a[q]||'',key=d.keys[q],checked=r.c[q],all=sequence(d),mark=issues(r),multi=key&&key.length>1,avail=Object.keys(d.keys).length;
+ const nums=showOnly?all.filter(n=>mark.includes(n)):all;
+ const which=nums.indexOf(q);
+ const pick=key||(/单选|选择|听力|单项填空|完形填空/.test(part[2])&&q>0);
+ const section=d.parts.map(([a,b,c,p],i)=>'<option value="'+i+'" '+(part===d.parts[i]?'selected':'')+'>'+c+(a?' · '+a+(b>a?'–'+b:''):'')+'　P'+p+'</option>').join('');
+ const explain=d.explain&&d.explain[q];
+ const result=!checked?'':'<div class="check '+(checked===-1?'err':'')+'" role="status">'+(checked===1?'✓ 与参考答案一致':'需复习 · 参考答案 '+key)+(explain?'<p class="pen">'+esc(explain)+'</p>':'')+'</div>';
+ const choices=pick?'<div class="opts">'+(multi?'ABCDEFGH':'ABCD').split('').map(c=>btn('pick',c,c,'','aria-pressed="'+ans.includes(c)+'"')).join('')+'</div>':'';
+ const free=key?'':'<textarea id="slText" aria-label="本题作答" placeholder="输入答案或纸笔解题后的笔记…" maxlength="1200">'+esc(ans)+'</textarea>';
+ const skipped=q===10&&d.id==='1013'?'原解析对本题有争议，请自行判断。':d.s==='英语'&&q>0&&q<=20?'原卷只有听力题面，未附音频。':'这道题请自行核对，答案和标记保存在本机。';
+ const grid=nums.map((n,i)=>btn('jump',n,n>0?n:'文'+(all.indexOf(n)-d.n+1),[r.a[n]?'ans':'',r.f[n]?'flagged':'',r.c[n]===-1?'fail':''].join(' '),'aria-label="'+(n>0?qName(n):partFor(d,n)[2])+(r.f[n]?' 已标记':'')+'" aria-current="'+(q===n)+'"')).join('');
+ const checkedN=Object.keys(r.c).length,correctN=Object.values(r.c).filter(n=>n===1).length;
+ $('slAnswer').innerHTML='<div class="row split"><h3>答题卡</h3><span class="sl-small" id="slCount">已记录 '+count(r.a)+' / '+all.length+'</span></div>'+
+ '<select id="slPart" aria-label="题型与材料起页">'+section+'</select>'+
+ '<div class="row split qmeta"><b>'+(q<0?part[2]:qName(q))+(multi?' · 多选':'')+'</b>'+btn('flag','',r.f[q]?'★ 已标记':'☆ 标记复习','','aria-pressed="'+!!r.f[q]+'"')+'</div>'+
+ '<p class="lite">题目或材料见第 '+pageFor(d,q)+' 页。'+(pageFor(d,q)!==part[3]?btn('startPage',part[3],'本节首页 P'+part[3],'quiet'):'')+'</p>'+
+ choices+free+(key?'<div class="row split">'+btn('check','','核对本题','pri',ans?'':'disabled')+'<small class="sl-small">按选项完全一致核对</small></div>':('<p class="lite">'+skipped+'</p>'))+result+
+ '<div class="row navi gap">'+btn('step',-1,'上一题','',which>0?'':'disabled')+btn('step',1,'下一题','pri',which>=0&&which<nums.length-1?'':'disabled')+'</div>'+
+ '<div class="edge row split"><b>题号</b>'+btn('marked','',showOnly?'显示所有题':'待复习 '+mark.length,'quiet',mark.length||showOnly?'':'disabled')+'</div>'+
+ '<div class="gridn">'+grid+'</div><p class="lite">绿色已答　橙点标记　红色待订正</p>'+
+ (avail?'<div class="edge"><p class="sl-small">可核对 '+avail+' 题 · 已核对 '+checkedN+' 题 · 答对 '+correctN+' 题</p><div class="gap">'+btn('all','','核对已答选择题','wide')+'</div><p class="sl-small">仅使用原站解析中可核实的选项，不换算为考试分数。</p></div>':'')+
+ '<div id="slDone" class="edge"></div>';
+ drawDone();if(move)setPage(pageFor(d,q));
+}
+function jump(no,section=false){
+ if(!sequence(d).includes(no))return;
+ q=no;const r=progress(d);r.q=no;r.at=Date.now();save();draw(true);if(section)setPage(partFor(d,q)[3]);toY(0);
+}
+function selectDoc(x){
+ if(!x)return;
+ if(!framed)try{history.replaceState(null,'','#papers/'+x.id)}catch(e){}
+ openDoc(x);
+}
+function back(){
+ if(!framed)try{history.replaceState(null,'','#papers')}catch(e){}
+ library();
+}
+function begin(){
+ if(!root.hidden)return true;
+ if(window.slCanOpen && !window.slCanOpen())return false;
+ prior=header.querySelector('button[data-tab][aria-selected="true"]')||header.querySelector('button[data-tab]');
+ priorY=window.scrollY||0;
+ if(prior)prior.setAttribute('aria-selected','false');
+ tab.setAttribute('aria-selected','true');
+ document.body.classList.add('sl-reading');
+ root.hidden=false;failed=false;scroll=0;filters=[0,0,0,0];
+ const who=window.slCurrentUser?window.slCurrentUser():'';
+ owner=who||'访客';storeKey='sl_papers_2026_v1:'+(who?'user:'+encodeURIComponent(who):'guest');
+ try{data=volatile[storeKey]||JSON.parse(localStorage.getItem(storeKey)||'{}')}catch(e){data={};failed=true}
+ if(!data||typeof data!=='object'||Array.isArray(data))data={};
+ updateHeight();return true;
+}
+function route(){
+ const m=location.hash.match(/^#papers(?:\/(\d+))?$/);
+ if(!m){if(!root.hidden)exitShelf(false);return}
+ if(!begin()){if(!framed)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){};return}
+ if(m[1]&&index.has(m[1]))openDoc(index.get(m[1]));else library()
+}
+function exitShelf(clear=true){
+ if(root.hidden)return;
+ if(clear&&!framed&&location.hash.startsWith('#papers'))try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ root.hidden=true;root.innerHTML='';d=null;
+ document.body.classList.remove('sl-reading');
+ tab.setAttribute('aria-selected','false');
+ if(prior)prior.setAttribute('aria-selected','true');
+ toY(priorY);
+}
+tab.addEventListener('click',()=>{
+ if(!root.hidden){if(d)back();else toY(0);return}
+ if(!begin())return;
+ if(!framed)try{history.replaceState(null,'','#papers')}catch(e){}
+ library()
+});
+header.addEventListener('click',event=>{
+ if(root.hidden)return;
+ const target=event.target.closest('button[data-tab],#btnUser');
+ if(!target)return;
+ const mustEnter=gate&&!gate.hidden&&target.hasAttribute('data-tab');
+ exitShelf();
+ if(mustEnter){
+   event.stopPropagation();window.slPendingTab=target.getAttribute('data-tab');
+   const name=$('gName');if(name)name.focus()
+ }
+},true);
+window.addEventListener('resize',()=>{if(!root.hidden)updateHeight()});
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if(!root.hidden)updateHeight()}).observe(header);
+root.addEventListener('input',e=>{
+ if(e.target.id!=='slText'||!d)return;
+ const r=progress(d);r.a[q]=e.target.value;r.at=Date.now();save();
+ $('slCount').textContent='已记录 '+count(r.a)+' / '+sequence(d).length;
+ const cell=root.querySelector('.gridn button[aria-current="true"]');if(cell)cell.classList.toggle('ans',!!r.a[q]);
+ root.querySelectorAll('.opts button').forEach(b=>b.setAttribute('aria-pressed',r.a[q]===b.textContent));
+});
+root.addEventListener('change',e=>{
+ let t=e.target;if(t.hasAttribute('data-filter')){filters[+t.dataset.filter]=+t.value;refreshList()}
+ if(t.id==='slPart'){const i=+t.value;showOnly=false;jump(d.parts[i][0]||-i-1,true)}
+});
+root.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-sl]');if(!b)return;
+ const act=b.dataset.sl,v=b.dataset.v,x=index.get(v);
+ if(act==='close')return exitShelf();
+ if(act==='back')return back();
+ if(act==='clear'){filters=[0,0,0,0];scroll=0;return library()}
+ if(act==='subject'){filters[0]=+v;root.querySelectorAll('[data-sl="subject"]').forEach(a=>a.setAttribute('aria-pressed',a===b));return refreshList()}
+ if(act==='fav'){let r=progress(x);r.fav=!r.fav;save();return refreshList()}
+ if(act==='open')return selectDoc(x);
+ if(!d)return;
+ const r=progress(d);
+ if(act==='zoom'){const big=root.classList.toggle('sl-big');root.classList.remove('sl-collapse');b.textContent=big?'并排答题':'放大原卷';toY(0);return}
+ if(act==='fold'){const fold=root.classList.toggle('sl-collapse');b.textContent=fold?'展开原卷':'收起原卷';return}
+ if(act==='pg')return setPage(Math.min(d.pages,Math.max(1,viewPage+(+v))));
+ if(act==='startPage')return setPage(+v);
+ if(act==='finish'){r.done=!r.done;save();return drawDone()}
+ if(act==='jump')return jump(+v);
+ if(act==='step'){const a=sequence(d).filter(n=>!showOnly||issues(r).includes(n));return jump(a[a.indexOf(q)+Number(v)])}
+ if(act==='marked'){showOnly=!showOnly;if(showOnly)return jump(issues(r)[0]);return draw()}
+ if(act==='flag'){if(r.f[q])delete r.f[q];else r.f[q]=true}
+ if(act==='pick'){
+  const cur=r.a[q]||'';
+  r.a[q]=d.keys[q]&&d.keys[q].length>1?(cur.includes(v)?cur.replace(v,''):(cur+v).split('').sort().join('')):(cur===v?'':v);
+  delete r.c[q];r.at=Date.now();
+ }
+ if(act==='check'&&r.a[q]&&d.keys[q])r.c[q]=r.a[q]===d.keys[q]?1:-1;
+ if(act==='all'){Object.keys(d.keys).forEach(k=>{if(r.a[k])r.c[k]=r.a[k]===d.keys[k]?1:-1})}
+ if(showOnly&&!issues(r).includes(q))showOnly=false;
+ save();draw();
+});
+if(!framed)window.addEventListener('hashchange',route);
+document.addEventListener('keydown',e=>{
+ if(!root.hidden&&e.key==='Escape'){e.preventDefault();if(d)back();else{exitShelf();tab.focus({preventScroll:true})}}
+});
+route();
+})();
+
 </script>
 </body>
 </html>
